@@ -1,0 +1,148 @@
+{
+  "_meta": {
+    "description": "Synthetic StayNest test data. No real people, bookings, or payments.",
+    "currency": "GBP",
+    "tax_rate": 0.10,
+    "host_service_fee_rate": 0.10,
+    "guest_service_fee": 0,
+    "booking_id_format": "SN + 6 digits",
+    "email_domain": "example.com"
+  },
+  "properties": [
+    {
+      "property_id": "PR-1001",
+      "name": "Lakeview Cottage",
+      "location": "Lake District, UK",
+      "host_id": "HST-2001",
+      "max_guests": 4,
+      "nightly_rate": 120,
+      "cleaning_fee": 40,
+      "rate_types": ["refundable", "non_refundable"],
+      "available_nights": [
+        "2027-01-10", "2027-01-11", "2027-01-12",
+        "2027-01-14", "2027-01-15", "2027-01-16", "2027-01-17"
+      ]
+    },
+    {
+      "property_id": "PR-1002",
+      "name": "City Loft Central",
+      "location": "Manchester, UK",
+      "host_id": "HST-2002",
+      "max_guests": 2,
+      "nightly_rate": 90,
+      "cleaning_fee": 25,
+      "rate_types": ["refundable"],
+      "available_nights": [
+        "2027-01-14", "2027-01-15", "2027-01-20", "2027-01-21"
+      ]
+    },
+    {
+      "property_id": "PR-1003",
+      "name": "Harbour View Studio",
+      "location": "Brighton, UK",
+      "host_id": "HST-2003",
+      "max_guests": 2,
+      "nightly_rate": 75,
+      "cleaning_fee": 20,
+      "rate_types": ["refundable", "non_refundable"],
+      "available_nights": []
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "SN482913",
+      "guest_email": "test.guest@example.com",
+      "guest_name": "Test Guest One",
+      "property_id": "PR-1001",
+      "check_in": "2027-01-10",
+      "check_out": "2027-01-13",
+      "guests": 2,
+      "rate_type": "refundable",
+      "status": "Confirmed",
+      "total": 440.00
+    },
+    {
+      "booking_id": "SN501774",
+      "guest_email": "test.guest2@example.com",
+      "guest_name": "Test Guest Two",
+      "property_id": "PR-1002",
+      "check_in": "2027-01-14",
+      "check_out": "2027-01-16",
+      "guests": 2,
+      "rate_type": "refundable",
+      "status": "Pending",
+      "total": 225.50
+    },
+    {
+      "booking_id": "SN530218",
+      "guest_email": "test.guest3@example.com",
+      "guest_name": "Test Guest Three",
+      "property_id": "PR-1003",
+      "check_in": "2027-02-05",
+      "check_out": "2027-02-07",
+      "guests": 1,
+      "rate_type": "non_refundable",
+      "status": "Cancelled",
+      "total": 176.00
+    }
+  ],
+  "hosts": [
+    {
+      "host_id": "HST-2001",
+      "name": "Test Host Anna",
+      "email": "test.host1@example.com",
+      "application_status": "Approved",
+      "missing_documents": []
+    },
+    {
+      "host_id": "HST-2002",
+      "name": "Test Host Ben",
+      "email": "test.host2@example.com",
+      "application_status": "In review",
+      "missing_documents": []
+    },
+    {
+      "host_id": "HST-2003",
+      "name": "Test Host Cara",
+      "email": "test.host3@example.com",
+      "application_status": "Needs more information",
+      "missing_documents": ["proof_of_ownership"]
+    }
+  ],
+  "payouts": [
+    {
+      "payout_id": "PO-70001",
+      "host_id": "HST-2001",
+      "booking_id": "SN482913",
+      "gross_amount": 400.00,
+      "service_fee": 40.00,
+      "net_amount": 360.00,
+      "status": "Scheduled",
+      "hold_reason": null
+    },
+    {
+      "payout_id": "PO-70002",
+      "host_id": "HST-2002",
+      "booking_id": "SN501774",
+      "gross_amount": 205.00,
+      "service_fee": 20.50,
+      "net_amount": 184.50,
+      "status": "On hold",
+      "hold_reason": "bank_verification_pending"
+    }
+  ],
+  "accounts": [
+    {
+      "account_email": "test.guest@example.com",
+      "login_locked": false,
+      "failed_attempts": 0,
+      "locked_until": null
+    },
+    {
+      "account_email": "test.guest4@example.com",
+      "login_locked": true,
+      "failed_attempts": 5,
+      "locked_until": "2026-12-15T18:00:00Z"
+    }
+  ]
+}

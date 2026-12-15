@@ -1,0 +1,10 @@
+{
+  "booking_id": "SN629104",
+  "status": "Pending",
+  "property_name": "Lakeview Cottage",
+  "check_in": "2027-01-14",
+  "check_out": "2027-01-17",
+  "guests": 2,
+  "total": 440.00,
+  "currency": "GBP"
+}
