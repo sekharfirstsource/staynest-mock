@@ -9,9 +9,13 @@ Synthetic data only. Each endpoint is a static JSON file served by GitHub Pages.
 | Availability | GET | /api/v1/properties/PR-1001/availability.json |
 | Quote | POST | /api/v1/quotes.json |
 | Create booking | POST | /api/v1/bookings.json |
-| Booking lookup | GET | /api/v1/bookings/SN629104.json |
+| Booking status lookup | GET | /api/v1/bookings/{booking_id}.json |
 
-Static hosting ignores request bodies, query strings and the X-API-Key header, so every call returns the same response.
+Booking status values: `Host should accept`, `Booking confirmed`, `Not yet confirmed`, `Declined`.
+
+Synthetic booking IDs available: `SN629104` (Not yet confirmed), `SN482913` (Booking confirmed), `SN731558` (Host should accept), `SN604237` (Not yet confirmed), `SN915406` (Declined).
+
+Static hosting ignores request bodies, query strings and the X-API-Key header, so every call returns the same response for a given URL. An unknown booking ID returns a 404 from GitHub Pages.
 
 ## Publish with GitHub Pages
 
