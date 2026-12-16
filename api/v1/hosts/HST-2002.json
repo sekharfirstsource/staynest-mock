@@ -1,0 +1,9 @@
+{
+  "host_id": "HST-2002",
+  "name": "Test Host Ben",
+  "email": "test.host2@example.com",
+  "application_status": "In review",
+  "missing_documents": [],
+  "properties": ["PR-1002"],
+  "updated_at": "2026-12-15T11:15:00Z"
+}

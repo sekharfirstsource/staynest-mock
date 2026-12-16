@@ -10,6 +10,9 @@ Synthetic data only. Each endpoint is a static JSON file served by GitHub Pages.
 | Quote | POST | /api/v1/quotes.json |
 | Create booking | POST | /api/v1/bookings.json |
 | Booking status lookup | GET | /api/v1/bookings/{booking_id}.json |
+| Host profile | GET | /api/v1/hosts/{host_id}.json |
+
+Synthetic host IDs: `HST-2001` (Approved), `HST-2002` (In review), `HST-2003` (Needs more information).
 
 Booking status values: `Host should accept`, `Booking confirmed`, `Not yet confirmed`, `Declined`.
 

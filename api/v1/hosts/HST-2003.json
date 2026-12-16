@@ -1,0 +1,9 @@
+{
+  "host_id": "HST-2003",
+  "name": "Test Host Cara",
+  "email": "test.host3@example.com",
+  "application_status": "Needs more information",
+  "missing_documents": ["proof_of_ownership"],
+  "properties": ["PR-1003"],
+  "updated_at": "2026-12-16T08:45:00Z"
+}
