@@ -1,24 +1,56 @@
-# StayNest Mock API (static)
+# StayNest Mock API
 
-Synthetic data only. Each endpoint is a static JSON file served by GitHub Pages.
+Synthetic data only. Two deployment options:
 
-## Endpoints
+1. **Local Node.js Server** (for dynamic searches and bookings) — `npm start`
+2. **GitHub Pages** (for static endpoints) — deployed via git push
 
-| Step | Method | URL path |
-|---|---|---|
-| Availability | GET | /api/v1/properties/PR-1001/availability.json |
-| Quote | POST | /api/v1/quotes.json |
-| Create booking | POST | /api/v1/bookings.json |
-| Booking status lookup | GET | /api/v1/bookings/{booking_id}.json |
-| Host profile | GET | /api/v1/hosts/{host_id}.json |
+This document covers the local server. See [SERVER_SETUP.md](SERVER_SETUP.md) for detailed API docs and Zendesk integration steps.
 
-Synthetic host IDs: `HST-2001` (Approved), `HST-2002` (In review), `HST-2003` (Needs more information).
+## Local Server Endpoints (Node.js Express)
 
-Booking status values: `Host should accept`, `Booking confirmed`, `Not yet confirmed`, `Declined`.
+**Base URL:** `http://localhost:3000`
 
-Synthetic booking IDs available: `SN629104` (Not yet confirmed), `SN482913` (Booking confirmed), `SN731558` (Host should accept), `SN604237` (Not yet confirmed), `SN915406` (Declined).
+| Feature | Method | Endpoint | Description |
+|---|---|---|---|
+| **Search properties by city** | GET | `/api/v1/properties/search?city={city}` | Returns properties, rates, and availability for the next 7 days |
+| **Get property details** | GET | `/api/v1/properties/{property_id}` | Full property information |
+| **Create booking** | POST | `/api/v1/bookings` | Create a new booking; returns booking_id and total cost |
+| **Get booking status** | GET | `/api/v1/bookings/{booking_id}` | Retrieve booking details and status |
 
-Static hosting ignores request bodies, query strings and the X-API-Key header, so every call returns the same response for a given URL. An unknown booking ID returns a 404 from GitHub Pages.
+### Supported Cities
+- `Hyderabad` (1 property: Taj Residency Heights)
+- `Mumbai` (1 property: Marina Bay Suites)
+- `Barcelona` (1 property: Gothic Quarter Apartment)
+
+### Create Booking Request Body
+```json
+{
+  "property_id": "PR-5001",
+  "check_in": "2026-12-20",
+  "check_out": "2026-12-23",
+  "number_of_rooms": 2,
+  "guest_email": "guest@example.com",
+  "guest_name": "John Doe"
+}
+```
+
+### Response Example
+```json
+{
+  "booking_id": "SN847392",
+  "property_name": "Taj Residency Heights",
+  "city": "Hyderabad",
+  "check_in": "2026-12-20",
+  "check_out": "2026-12-23",
+  "number_of_rooms": 2,
+  "total": 315,
+  "currency": "GBP",
+  "status": "Pending"
+}
+```
+
+**Price calculation:** `(nights × rate/night × rooms) + cleaning_fee`
 
 ## Publish with GitHub Pages
 

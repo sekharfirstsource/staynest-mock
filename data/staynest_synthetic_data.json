@@ -6,46 +6,54 @@
     "host_service_fee_rate": 0.10,
     "guest_service_fee": 0,
     "booking_id_format": "SN + 6 digits",
-    "email_domain": "example.com"
+    "email_domain": "example.com",
+    "supported_cities": ["Hyderabad", "Mumbai", "Barcelona"]
   },
   "properties": [
     {
-      "property_id": "PR-1001",
-      "name": "Lakeview Cottage",
-      "location": "Lake District, UK",
-      "host_id": "HST-2001",
+      "property_id": "PR-5001",
+      "name": "Taj Residency Heights",
+      "city": "Hyderabad",
+      "location": "Banjara Hills, Hyderabad, India",
+      "host_id": "HST-5001",
       "max_guests": 4,
-      "nightly_rate": 120,
-      "cleaning_fee": 40,
+      "nightly_rate": 50,
+      "cleaning_fee": 15,
+      "number_of_rooms": 2,
       "rate_types": ["refundable", "non_refundable"],
-      "available_nights": [
-        "2027-01-10", "2027-01-11", "2027-01-12",
-        "2027-01-14", "2027-01-15", "2027-01-16", "2027-01-17"
+      "available_dates": [
+        "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"
       ]
     },
     {
-      "property_id": "PR-1002",
-      "name": "City Loft Central",
-      "location": "Manchester, UK",
-      "host_id": "HST-2002",
-      "max_guests": 2,
-      "nightly_rate": 90,
-      "cleaning_fee": 25,
+      "property_id": "PR-5002",
+      "name": "Marina Bay Suites",
+      "city": "Mumbai",
+      "location": "Worli, Mumbai, India",
+      "host_id": "HST-5002",
+      "max_guests": 3,
+      "nightly_rate": 60,
+      "cleaning_fee": 18,
+      "number_of_rooms": 1,
       "rate_types": ["refundable"],
-      "available_nights": [
-        "2027-01-14", "2027-01-15", "2027-01-20", "2027-01-21"
+      "available_dates": [
+        "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"
       ]
     },
     {
-      "property_id": "PR-1003",
-      "name": "Harbour View Studio",
-      "location": "Brighton, UK",
-      "host_id": "HST-2003",
+      "property_id": "PR-5003",
+      "name": "Gothic Quarter Apartment",
+      "city": "Barcelona",
+      "location": "Gothic Quarter, Barcelona, Spain",
+      "host_id": "HST-5003",
       "max_guests": 2,
       "nightly_rate": 75,
       "cleaning_fee": 20,
+      "number_of_rooms": 1,
       "rate_types": ["refundable", "non_refundable"],
-      "available_nights": []
+      "available_dates": [
+        "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"
+      ]
     }
   ],
   "bookings": [
@@ -53,80 +61,83 @@
       "booking_id": "SN482913",
       "guest_email": "test.guest@example.com",
       "guest_name": "Test Guest One",
-      "property_id": "PR-1001",
-      "check_in": "2027-01-10",
-      "check_out": "2027-01-13",
+      "property_id": "PR-5001",
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-23",
+      "number_of_rooms": 2,
       "guests": 2,
       "rate_type": "refundable",
       "status": "Confirmed",
-      "total": 440.00
+      "total": 300.00
     },
     {
       "booking_id": "SN501774",
       "guest_email": "test.guest2@example.com",
       "guest_name": "Test Guest Two",
-      "property_id": "PR-1002",
-      "check_in": "2027-01-14",
-      "check_out": "2027-01-16",
+      "property_id": "PR-5002",
+      "check_in": "2026-12-19",
+      "check_out": "2026-12-21",
+      "number_of_rooms": 1,
       "guests": 2,
       "rate_type": "refundable",
       "status": "Pending",
-      "total": 225.50
+      "total": 180.00
     },
     {
       "booking_id": "SN530218",
       "guest_email": "test.guest3@example.com",
       "guest_name": "Test Guest Three",
-      "property_id": "PR-1003",
-      "check_in": "2027-02-05",
-      "check_out": "2027-02-07",
+      "property_id": "PR-5003",
+      "check_in": "2026-12-22",
+      "check_out": "2026-12-24",
+      "number_of_rooms": 1,
       "guests": 1,
       "rate_type": "non_refundable",
       "status": "Cancelled",
-      "total": 176.00
+      "total": 220.00
     }
   ],
   "hosts": [
     {
-      "host_id": "HST-2001",
-      "name": "Test Host Anna",
-      "email": "test.host1@example.com",
+      "host_id": "HST-5001",
+      "name": "Rajesh Kumar",
+      "email": "rajesh.host@example.com",
       "application_status": "Approved",
       "missing_documents": []
     },
     {
-      "host_id": "HST-2002",
-      "name": "Test Host Ben",
-      "email": "test.host2@example.com",
-      "application_status": "In review",
+      "host_id": "HST-5002",
+      "name": "Priya Sharma",
+      "email": "priya.host@example.com",
+      "application_status": "Approved",
       "missing_documents": []
     },
     {
-      "host_id": "HST-2003",
-      "name": "Test Host Cara",
-      "email": "test.host3@example.com",
-      "application_status": "Needs more information",
-      "missing_documents": ["proof_of_ownership"]
+      "host_id": "HST-5003",
+      "name": "Carlos Montoya",
+      "email": "carlos.host@example.com",
+      "application_status": "Approved",
+      "missing_documents": []
     }
   ],
   "payouts": [
     {
       "payout_id": "PO-70001",
-      "host_id": "HST-2001",
+      "host_id": "HST-5001",
       "booking_id": "SN482913",
-      "gross_amount": 400.00,
-      "service_fee": 40.00,
-      "net_amount": 360.00,
+      "gross_amount": 300.00,
+      "service_fee": 30.00,
+      "net_amount": 270.00,
       "status": "Scheduled",
       "hold_reason": null
     },
     {
       "payout_id": "PO-70002",
-      "host_id": "HST-2002",
+      "host_id": "HST-5002",
       "booking_id": "SN501774",
-      "gross_amount": 205.00,
-      "service_fee": 20.50,
-      "net_amount": 184.50,
+      "gross_amount": 180.00,
+      "service_fee": 18.00,
+      "net_amount": 162.00,
       "status": "On hold",
       "hold_reason": "bank_verification_pending"
     }
@@ -139,10 +150,10 @@
       "locked_until": null
     },
     {
-      "account_email": "test.guest4@example.com",
-      "login_locked": true,
-      "failed_attempts": 5,
-      "locked_until": "2026-12-15T18:00:00Z"
+      "account_email": "test.guest2@example.com",
+      "login_locked": false,
+      "failed_attempts": 0,
+      "locked_until": null
     }
   ]
 }
