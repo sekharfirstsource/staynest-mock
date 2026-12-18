@@ -7,7 +7,8 @@
     "guest_service_fee": 0,
     "booking_id_format": "SN + 6 digits",
     "email_domain": "example.com",
-    "supported_cities": ["Hyderabad", "Mumbai", "Barcelona"]
+    "supported_cities": ["Hyderabad", "Mumbai", "Barcelona", "Delhi", "Bangalore", "Goa", "Jaipur", "Kolkata"],
+    "availability_period": "2026-12-21 to 2026-12-28"
   },
   "properties": [
     {
@@ -21,9 +22,7 @@
       "cleaning_fee": 15,
       "number_of_rooms": 2,
       "rate_types": ["refundable", "non_refundable"],
-      "available_dates": [
-        "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"
-      ]
+      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
     },
     {
       "property_id": "PR-5002",
@@ -36,9 +35,7 @@
       "cleaning_fee": 18,
       "number_of_rooms": 1,
       "rate_types": ["refundable"],
-      "available_dates": [
-        "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"
-      ]
+      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
     },
     {
       "property_id": "PR-5003",
@@ -51,9 +48,72 @@
       "cleaning_fee": 20,
       "number_of_rooms": 1,
       "rate_types": ["refundable", "non_refundable"],
-      "available_dates": [
-        "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"
-      ]
+      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+    },
+    {
+      "property_id": "PR-5004",
+      "name": "Delhi Palace Resort",
+      "city": "Delhi",
+      "location": "Connaught Place, New Delhi, India",
+      "host_id": "HST-5004",
+      "max_guests": 5,
+      "nightly_rate": 70,
+      "cleaning_fee": 20,
+      "number_of_rooms": 3,
+      "rate_types": ["refundable", "non_refundable"],
+      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+    },
+    {
+      "property_id": "PR-5005",
+      "name": "Bangalore Tech Park Suites",
+      "city": "Bangalore",
+      "location": "Koramangala, Bangalore, India",
+      "host_id": "HST-5005",
+      "max_guests": 3,
+      "nightly_rate": 55,
+      "cleaning_fee": 16,
+      "number_of_rooms": 1,
+      "rate_types": ["refundable"],
+      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+    },
+    {
+      "property_id": "PR-5006",
+      "name": "Goa Beach Paradise Villa",
+      "city": "Goa",
+      "location": "Baga Beach, Goa, India",
+      "host_id": "HST-5006",
+      "max_guests": 6,
+      "nightly_rate": 80,
+      "cleaning_fee": 25,
+      "number_of_rooms": 3,
+      "rate_types": ["refundable", "non_refundable"],
+      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+    },
+    {
+      "property_id": "PR-5007",
+      "name": "Jaipur Heritage Haveli",
+      "city": "Jaipur",
+      "location": "Pink City Center, Jaipur, India",
+      "host_id": "HST-5007",
+      "max_guests": 4,
+      "nightly_rate": 45,
+      "cleaning_fee": 12,
+      "number_of_rooms": 2,
+      "rate_types": ["refundable", "non_refundable"],
+      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+    },
+    {
+      "property_id": "PR-5008",
+      "name": "Kolkata Heritage House",
+      "city": "Kolkata",
+      "location": "South Kolkata, Kolkata, India",
+      "host_id": "HST-5008",
+      "max_guests": 3,
+      "nightly_rate": 48,
+      "cleaning_fee": 14,
+      "number_of_rooms": 1,
+      "rate_types": ["refundable"],
+      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
     }
   ],
   "bookings": [
@@ -62,8 +122,8 @@
       "guest_email": "test.guest@example.com",
       "guest_name": "Test Guest One",
       "property_id": "PR-5001",
-      "check_in": "2026-12-20",
-      "check_out": "2026-12-23",
+      "check_in": "2026-12-21",
+      "check_out": "2026-12-24",
       "number_of_rooms": 2,
       "guests": 2,
       "rate_type": "refundable",
@@ -75,8 +135,8 @@
       "guest_email": "test.guest2@example.com",
       "guest_name": "Test Guest Two",
       "property_id": "PR-5002",
-      "check_in": "2026-12-19",
-      "check_out": "2026-12-21",
+      "check_in": "2026-12-22",
+      "check_out": "2026-12-24",
       "number_of_rooms": 1,
       "guests": 2,
       "rate_type": "refundable",
@@ -88,8 +148,8 @@
       "guest_email": "test.guest3@example.com",
       "guest_name": "Test Guest Three",
       "property_id": "PR-5003",
-      "check_in": "2026-12-22",
-      "check_out": "2026-12-24",
+      "check_in": "2026-12-25",
+      "check_out": "2026-12-27",
       "number_of_rooms": 1,
       "guests": 1,
       "rate_type": "non_refundable",
@@ -116,6 +176,41 @@
       "host_id": "HST-5003",
       "name": "Carlos Montoya",
       "email": "carlos.host@example.com",
+      "application_status": "Approved",
+      "missing_documents": []
+    },
+    {
+      "host_id": "HST-5004",
+      "name": "Amit Verma",
+      "email": "amit.host@example.com",
+      "application_status": "Approved",
+      "missing_documents": []
+    },
+    {
+      "host_id": "HST-5005",
+      "name": "Deepa Singh",
+      "email": "deepa.host@example.com",
+      "application_status": "Approved",
+      "missing_documents": []
+    },
+    {
+      "host_id": "HST-5006",
+      "name": "Marcus Torres",
+      "email": "marcus.host@example.com",
+      "application_status": "Approved",
+      "missing_documents": []
+    },
+    {
+      "host_id": "HST-5007",
+      "name": "Neha Jain",
+      "email": "neha.host@example.com",
+      "application_status": "Approved",
+      "missing_documents": []
+    },
+    {
+      "host_id": "HST-5008",
+      "name": "Sanjay Ghosh",
+      "email": "sanjay.host@example.com",
       "application_status": "Approved",
       "missing_documents": []
     }

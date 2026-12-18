@@ -15,6 +15,36 @@
       "properties_count": 1
     },
     {
+      "city": "Delhi",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Delhi.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Bangalore",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Bangalore.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Goa",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Goa.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Jaipur",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Jaipur.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Kolkata",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Kolkata.json",
+      "properties_count": 1
+    },
+    {
       "city": "Barcelona",
       "country": "Spain",
       "endpoint": "/api/v1/properties/search/Barcelona.json",

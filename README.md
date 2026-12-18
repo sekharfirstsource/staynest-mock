@@ -13,15 +13,22 @@ This document covers the local server. See [SERVER_SETUP.md](SERVER_SETUP.md) fo
 
 | Feature | Method | Endpoint | Description |
 |---|---|---|---|
-| **Search properties by city** | GET | `/api/v1/properties/search?city={city}` | Returns properties, rates, and availability for the next 7 days |
+| **Search properties by city** | GET | `/api/v1/properties/search/{city}.json` | Returns properties, rates, and availability (Dec 21-28) |
 | **Get property details** | GET | `/api/v1/properties/{property_id}` | Full property information |
-| **Create booking** | POST | `/api/v1/bookings` | Create a new booking; returns booking_id and total cost |
-| **Get booking status** | GET | `/api/v1/bookings/{booking_id}` | Retrieve booking details and status |
+| **Confirm booking** | GET | `/api/v1/bookings/confirm.json` | Returns booking confirmation with success status |
+| **Get booking status** | GET | `/api/v1/bookings/{booking_id}.json` | Retrieve booking details and status |
 
-### Supported Cities
-- `Hyderabad` (1 property: Taj Residency Heights)
-- `Mumbai` (1 property: Marina Bay Suites)
-- `Barcelona` (1 property: Gothic Quarter Apartment)
+### Supported Cities (8 locations)
+- `Hyderabad` (Taj Residency Heights) - £50/night
+- `Mumbai` (Marina Bay Suites) - £60/night
+- `Delhi` (Delhi Palace Resort) - £70/night
+- `Bangalore` (Bangalore Tech Park Suites) - £55/night
+- `Goa` (Goa Beach Paradise Villa) - £80/night
+- `Jaipur` (Jaipur Heritage Haveli) - £45/night
+- `Kolkata` (Kolkata Heritage House) - £48/night
+- `Barcelona` (Gothic Quarter Apartment) - £75/night
+
+**Availability:** December 21-28, 2026 (8 days)
 
 ### Create Booking Request Body
 ```json

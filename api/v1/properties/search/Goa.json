@@ -1,0 +1,24 @@
+{
+  "city": "Goa",
+  "country": "India",
+  "count": 1,
+  "properties": [
+    {
+      "property_id": "PR-5006",
+      "name": "Goa Beach Paradise Villa",
+      "location": "Baga Beach, Goa, India",
+      "nightly_rate": 80,
+      "cleaning_fee": 25,
+      "max_guests": 6,
+      "number_of_rooms": 3,
+      "available_dates": [
+        "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"
+      ],
+      "available_dates_display": "Dec 21 - Dec 28, 2026 (8 days)",
+      "host_id": "HST-5006",
+      "rating": 4.9,
+      "reviews": 203
+    }
+  ],
+  "search_timestamp": "2026-12-18T10:00:00Z"
+}

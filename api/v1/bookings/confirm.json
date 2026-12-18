@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "message": "Booking confirmed successfully",
+  "booking_id": "SN847392",
+  "status": "CONFIRMED",
+  "confirmation_details": {
+    "property_name": "Taj Residency Heights",
+    "city": "Hyderabad",
+    "check_in_date": "2026-12-21",
+    "check_out_date": "2026-12-24",
+    "number_of_nights": 3,
+    "number_of_rooms": 2,
+    "guests": 2,
+    "nightly_rate": 50,
+    "cleaning_fee": 15,
+    "subtotal": 300,
+    "tax": 30,
+    "total_amount": 330,
+    "currency": "GBP",
+    "payment_status": "Pending",
+    "host_name": "Rajesh Kumar",
+    "host_contact": "rajesh.host@example.com"
+  },
+  "guest_details": {
+    "email": "guest@example.com",
+    "phone": "+91-xxxxxxxxxx"
+  },
+  "confirmation_timestamp": "2026-12-18T14:30:00Z",
+  "cancellation_policy": "Free cancellation until 48 hours before check-in",
+  "next_steps": [
+    "You will receive a confirmation email shortly",
+    "Host will confirm your booking within 24 hours",
+    "Check your email for check-in instructions"
+  ]
+}
