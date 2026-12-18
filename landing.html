@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayNest - Book Your Perfect Stay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            sticky: top;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #764ba2;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Content Section */
+        .content {
+            background: white;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+            padding: 3rem 2rem;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Cities Grid */
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .city-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border: 2px solid #667eea20;
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .city-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .city-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .country {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .hotel-info {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hotel-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .hotel-details {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #764ba2;
+        }
+
+        .availability {
+            font-size: 0.85rem;
+            color: #27ae60;
+            margin-top: 0.5rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* API Endpoints */
+        .api-section {
+            background: #f0f3ff;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .api-section h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .endpoint-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .endpoint-item {
+            background: white;
+            padding: 1rem;
+            border-left: 4px solid #667eea;
+            margin-bottom: 0.8rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .endpoint-method {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: #667eea;
+            color: white;
+            border-radius: 3px;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+        }
+
+        /* Chat Widget Styling */
+        .chat-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .chat-info strong {
+            color: #856404;
+        }
+
+        .chat-info p {
+            color: #856404;
+            margin: 0.5rem 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Stay<span>Nest</span></div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#cities">Cities</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#api">API</a>
+                <button class="cta-button" onclick="document.querySelector('iframe[title=\"Chat with us\"]')?.click() || alert('Chat widget is loading...')">Chat Now</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>🏨 Welcome to StayNest</h1>
+        <p>Discover and book perfect accommodations across 8 cities in India and Europe</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="document.location='#cities'">Explore Cities</button>
+            <button class="btn-secondary" onclick="alert('Chat with our AI assistant for instant booking!')">Chat with AI Agent</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="content-wrapper">
+            <!-- About Section -->
+            <section id="about">
+                <h2>About StayNest</h2>
+                <p class="about-text">
+                    StayNest is your ultimate platform for discovering and booking accommodations across multiple cities.
+                    Whether you're planning a business trip or a vacation, we provide seamless booking experiences with
+                    real-time availability, transparent pricing, and 24/7 support through our AI-powered voice agent.
+                </p>
+                <p class="about-text">
+                    Our platform features hand-picked properties in 8 cities, from bustling metros like Delhi and Mumbai
+                    to scenic destinations like Goa and Barcelona. Each property is verified and hosted by trusted partners.
+                </p>
+
+                <!-- Chat Widget Info -->
+                <div class="chat-info">
+                    <strong>🤖 Powered by AI Voice Agent</strong>
+                    <p>Use the chat widget to search cities, select properties, and complete bookings in real-time</p>
+                    <div class="status-badge">✓ Online Now</div>
+                </div>
+            </section>
+
+            <!-- Cities & Hotels Section -->
+            <section id="cities">
+                <h2>Explore Our Destinations</h2>
+                <div class="cities-grid">
+                    <!-- Hyderabad -->
+                    <div class="city-card">
+                        <div class="city-name">🇮🇳 Hyderabad</div>
+                        <div class="country">India</div>
+                        <div class="hotel-info">
+                            <div class="hotel-name">Taj Residency Heights</div>
+                            <div class="hotel-details">Banjara Hills • 2 rooms • Max 4 guests</div>
+                            <div class="price">£50/night</div>
+                            <div class="availability">✓ Available: Dec 21-28</div>
+                        </div>
+                    </div>
+
+                    <!-- Mumbai -->
+                    <div class="city-card">
+                        <div class="city-name">🇮🇳 Mumbai</div>
+                        <div class="country">India</div>
+                        <div class="hotel-info">
+                            <div class="hotel-name">Marina Bay Suites</div>
+                            <div class="hotel-details">Worli • 1 room • Max 3 guests</div>
+                            <div class="price">£60/night</div>
+                            <div class="availability">✓ Available: Dec 21-28</div>
+                        </div>
+                    </div>
+
+                    <!-- Delhi -->
+                    <div class="city-card">
+                        <div class="city-name">🇮🇳 Delhi</div>
+                        <div class="country">India</div>
+                        <div class="hotel-info">
+                            <div class="hotel-name">Delhi Palace Resort</div>
+                            <div class="hotel-details">Connaught Place • 3 rooms • Max 5 guests</div>
+                            <div class="price">£70/night</div>
+                            <div class="availability">✓ Available: Dec 21-28</div>
+                        </div>
+                    </div>
+
+                    <!-- Bangalore -->
+                    <div class="city-card">
+                        <div class="city-name">🇮🇳 Bangalore</div>
+                        <div class="country">India</div>
+                        <div class="hotel-info">
+                            <div class="hotel-name">Bangalore Tech Park Suites</div>
+                            <div class="hotel-details">Koramangala • 1 room • Max 3 guests</div>
+                            <div class="price">£55/night</div>
+                            <div class="availability">✓ Available: Dec 21-28</div>
+                        </div>
+                    </div>
+
+                    <!-- Goa -->
+                    <div class="city-card">
+                        <div class="city-name">🇮🇳 Goa</div>
+                        <div class="country">India</div>
+                        <div class="hotel-info">
+                            <div class="hotel-name">Goa Beach Paradise Villa</div>
+                            <div class="hotel-details">Baga Beach • 3 rooms • Max 6 guests</div>
+                            <div class="price">£80/night</div>
+                            <div class="availability">✓ Available: Dec 21-28</div>
+                        </div>
+                    </div>
+
+                    <!-- Jaipur -->
+                    <div class="city-card">
+                        <div class="city-name">🇮🇳 Jaipur</div>
+                        <div class="country">India</div>
+                        <div class="hotel-info">
+                            <div class="hotel-name">Jaipur Heritage Haveli</div>
+                            <div class="hotel-details">Pink City Center • 2 rooms • Max 4 guests</div>
+                            <div class="price">£45/night</div>
+                            <div class="availability">✓ Available: Dec 21-28</div>
+                        </div>
+                    </div>
+
+                    <!-- Kolkata -->
+                    <div class="city-card">
+                        <div class="city-name">🇮🇳 Kolkata</div>
+                        <div class="country">India</div>
+                        <div class="hotel-info">
+                            <div class="hotel-name">Kolkata Heritage House</div>
+                            <div class="hotel-details">South Kolkata • 1 room • Max 3 guests</div>
+                            <div class="price">£48/night</div>
+                            <div class="availability">✓ Available: Dec 21-28</div>
+                        </div>
+                    </div>
+
+                    <!-- Barcelona -->
+                    <div class="city-card">
+                        <div class="city-name">🇪🇸 Barcelona</div>
+                        <div class="country">Spain</div>
+                        <div class="hotel-info">
+                            <div class="hotel-name">Gothic Quarter Apartment</div>
+                            <div class="hotel-details">Gothic Quarter • 1 room • Max 2 guests</div>
+                            <div class="price">£75/night</div>
+                            <div class="availability">✓ Available: Dec 21-28</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="how-it-works" class="how-it-works">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Search Cities</h3>
+                        <p>Chat with our AI agent to find available properties in your desired city</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Select Property</h3>
+                        <p>Browse property details, amenities, rates, and availability calendar</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Choose Dates</h3>
+                        <p>Pick your check-in and check-out dates and number of rooms</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Confirm Booking</h3>
+                        <p>Complete your booking and receive instant confirmation with booking ID</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Section -->
+            <section id="api">
+                <h2>API Endpoints</h2>
+                <p class="about-text">
+                    StayNest provides RESTful API endpoints for integrating with Zendesk and other platforms.
+                    All endpoints return JSON responses with real-time data.
+                </p>
+                <div class="api-section">
+                    <h3>📍 Available Endpoints</h3>
+                    <ul class="endpoint-list">
+                        <li class="endpoint-item">
+                            <span class="endpoint-method">GET</span>
+                            /api/v1/properties/search/{city}.json - Search properties by city
+                        </li>
+                        <li class="endpoint-item">
+                            <span class="endpoint-method">GET</span>
+                            /api/v1/properties/{property_id} - Get property details
+                        </li>
+                        <li class="endpoint-item">
+                            <span class="endpoint-method">GET</span>
+                            /api/v1/bookings/confirm.json - Confirm booking (success response)
+                        </li>
+                        <li class="endpoint-item">
+                            <span class="endpoint-method">GET</span>
+                            /api/v1/bookings/{booking_id}.json - Get booking status
+                        </li>
+                    </ul>
+                    <p style="margin-top: 1.5rem; color: #666; font-size: 0.95rem;">
+                        Base URL: <code>https://sekharfirstsource.github.io/staynest-mock</code>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section>
+                <h2>Why Choose StayNest?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Quick Booking</h3>
+                        <p>Book your stay in minutes using our AI-powered voice agent</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Transparent Pricing</h3>
+                        <p>No hidden charges. See all costs before confirming your booking</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Verified Properties</h3>
+                        <p>All properties are verified and hosted by trusted partners</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Global Coverage</h3>
+                        <p>Book accommodations across multiple cities in India and Europe</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI Assistant</h3>
+                        <p>24/7 support through our intelligent voice agent</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Easy Integration</h3>
+                        <p>Simple REST APIs for seamless integration with any platform</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#cities">Cities</a>
+                <a href="#api">API Docs</a>
+                <a href="https://github.com/sekharfirstsource/staynest-mock" target="_blank">GitHub</a>
+            </div>
+            <p>&copy; 2026 StayNest. All rights reserved. | Powered by Firstsource</p>
+            <p style="font-size: 0.9rem; margin-top: 1rem;">Synthetic data for demonstration purposes only</p>
+        </div>
+    </footer>
+
+    <!-- Zendesk Widget Script -->
+    <script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=7919f2cb-7c74-4a31-ac0e-57da4948763e"></script>
+</body>
+</html>
