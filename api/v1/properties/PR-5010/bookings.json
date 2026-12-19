@@ -1,0 +1,22 @@
+{
+    "property_id":  "PR-5010",
+    "property_name":  "HITEC City Studio",
+    "host_id":  "HST-5001",
+    "booking_count":  1,
+    "bookings_summary":  "SN740105 - Daniel Lee, Dec 21 - Dec 23, 2026 (Confirmed)",
+    "bookings":  [
+                     {
+                         "booking_id":  "SN740105",
+                         "guest_name":  "Daniel Lee",
+                         "check_in":  "2026-12-21",
+                         "check_out":  "2026-12-23",
+                         "dates_display":  "Dec 21 - Dec 23, 2026",
+                         "guests":  2,
+                         "rooms":  1,
+                         "status":  "Confirmed",
+                         "total":  105,
+                         "currency":  "GBP"
+                     }
+                 ],
+    "retrieved_at":  "2026-12-19T10:00:00Z"
+}

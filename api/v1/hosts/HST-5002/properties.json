@@ -1,0 +1,28 @@
+{
+    "host_id":  "HST-5002",
+    "host_name":  "Priya Mehta",
+    "email":  "priya.host@example.com",
+    "city":  "Mumbai",
+    "country":  "India",
+    "property_count":  2,
+    "properties_summary":  "PR-5002 - Marina Bay Suites (2 active bookings); PR-5011 - Bandra Sea Breeze Flat (1 active bookings)",
+    "properties":  [
+                       {
+                           "property_id":  "PR-5002",
+                           "name":  "Marina Bay Suites",
+                           "location":  "Worli Seafront, Mumbai",
+                           "nightly_rate":  60,
+                           "currency":  "GBP",
+                           "active_bookings":  2
+                       },
+                       {
+                           "property_id":  "PR-5011",
+                           "name":  "Bandra Sea Breeze Flat",
+                           "location":  "Bandra West, Mumbai",
+                           "nightly_rate":  55,
+                           "currency":  "GBP",
+                           "active_bookings":  1
+                       }
+                   ],
+    "retrieved_at":  "2026-12-19T10:00:00Z"
+}

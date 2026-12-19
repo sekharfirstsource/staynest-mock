@@ -66,3 +66,17 @@ This document covers the local server. See [SERVER_SETUP.md](SERVER_SETUP.md) fo
 3. Base URL: https://sekharfirstsource.github.io/staynest-mock
 
 Example: https://sekharfirstsource.github.io/staynest-mock/api/v1/quotes.json
+
+## Host Cancellation Flow (Zendesk procedure)
+
+Base URL: `https://sekharfirstsource.github.io/staynest-mock`
+
+| # | Action | Endpoint (GET) | Input |
+|---|---|---|---|
+| 1 | Get host properties | `/api/v1/hosts/{host_id}/properties.json` | `host_id` |
+| 2 | Get property bookings | `/api/v1/properties/{property_id}/bookings.json` | `property_id` |
+| 3 | Cancel booking + notify guest | `/api/v1/bookings/{booking_id}/cancel.json` | `booking_id` |
+
+Test data: HST-5001 (PR-5001, PR-5009, PR-5010), HST-5002 (PR-5002, PR-5011), HST-5003 (PR-5003, PR-5012). Bookings SN740101–SN740105, SN740201–SN740203, SN740301–SN740303.
+
+Static mock: cancel always returns success; nothing is actually changed. Unknown IDs return 404.

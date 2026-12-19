@@ -1,0 +1,34 @@
+{
+    "property_id":  "PR-5009",
+    "property_name":  "Charminar View Loft",
+    "host_id":  "HST-5001",
+    "booking_count":  2,
+    "bookings_summary":  "SN740103 - Vikram Rao, Dec 22 - Dec 25, 2026 (Pending host acceptance); SN740104 - Sara Khan, Dec 26 - Dec 28, 2026 (Confirmed)",
+    "bookings":  [
+                     {
+                         "booking_id":  "SN740103",
+                         "guest_name":  "Vikram Rao",
+                         "check_in":  "2026-12-22",
+                         "check_out":  "2026-12-25",
+                         "dates_display":  "Dec 22 - Dec 25, 2026",
+                         "guests":  2,
+                         "rooms":  1,
+                         "status":  "Pending host acceptance",
+                         "total":  135,
+                         "currency":  "GBP"
+                     },
+                     {
+                         "booking_id":  "SN740104",
+                         "guest_name":  "Sara Khan",
+                         "check_in":  "2026-12-26",
+                         "check_out":  "2026-12-28",
+                         "dates_display":  "Dec 26 - Dec 28, 2026",
+                         "guests":  1,
+                         "rooms":  1,
+                         "status":  "Confirmed",
+                         "total":  95,
+                         "currency":  "GBP"
+                     }
+                 ],
+    "retrieved_at":  "2026-12-19T10:00:00Z"
+}
