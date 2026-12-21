@@ -1,4 +1,4 @@
-{
+﻿{
   "_meta": {
     "description": "Synthetic StayNest test data. No real people, bookings, or payments.",
     "currency": "GBP",
@@ -8,7 +8,7 @@
     "booking_id_format": "SN + 6 digits",
     "email_domain": "example.com",
     "supported_cities": ["Hyderabad", "Mumbai", "Barcelona", "Delhi", "Bangalore", "Goa", "Jaipur", "Kolkata"],
-    "availability_period": "2026-12-21 to 2026-12-28"
+    "availability_period": "2026-12-22 to 2026-12-29"
   },
   "properties": [
     {
@@ -22,7 +22,7 @@
       "cleaning_fee": 15,
       "number_of_rooms": 2,
       "rate_types": ["refundable", "non_refundable"],
-      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+      "available_dates": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"]
     },
     {
       "property_id": "PR-5002",
@@ -35,7 +35,7 @@
       "cleaning_fee": 18,
       "number_of_rooms": 1,
       "rate_types": ["refundable"],
-      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+      "available_dates": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"]
     },
     {
       "property_id": "PR-5003",
@@ -48,7 +48,7 @@
       "cleaning_fee": 20,
       "number_of_rooms": 1,
       "rate_types": ["refundable", "non_refundable"],
-      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+      "available_dates": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"]
     },
     {
       "property_id": "PR-5004",
@@ -61,7 +61,7 @@
       "cleaning_fee": 20,
       "number_of_rooms": 3,
       "rate_types": ["refundable", "non_refundable"],
-      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+      "available_dates": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"]
     },
     {
       "property_id": "PR-5005",
@@ -74,7 +74,7 @@
       "cleaning_fee": 16,
       "number_of_rooms": 1,
       "rate_types": ["refundable"],
-      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+      "available_dates": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"]
     },
     {
       "property_id": "PR-5006",
@@ -87,7 +87,7 @@
       "cleaning_fee": 25,
       "number_of_rooms": 3,
       "rate_types": ["refundable", "non_refundable"],
-      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+      "available_dates": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"]
     },
     {
       "property_id": "PR-5007",
@@ -100,7 +100,7 @@
       "cleaning_fee": 12,
       "number_of_rooms": 2,
       "rate_types": ["refundable", "non_refundable"],
-      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+      "available_dates": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"]
     },
     {
       "property_id": "PR-5008",
@@ -113,7 +113,7 @@
       "cleaning_fee": 14,
       "number_of_rooms": 1,
       "rate_types": ["refundable"],
-      "available_dates": ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28"]
+      "available_dates": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29"]
     }
   ],
   "bookings": [
@@ -122,8 +122,8 @@
       "guest_email": "test.guest@example.com",
       "guest_name": "Test Guest One",
       "property_id": "PR-5001",
-      "check_in": "2026-12-21",
-      "check_out": "2026-12-24",
+      "check_in": "2026-12-22",
+      "check_out": "2026-12-25",
       "number_of_rooms": 2,
       "guests": 2,
       "rate_type": "refundable",
@@ -135,8 +135,8 @@
       "guest_email": "test.guest2@example.com",
       "guest_name": "Test Guest Two",
       "property_id": "PR-5002",
-      "check_in": "2026-12-22",
-      "check_out": "2026-12-24",
+      "check_in": "2026-12-23",
+      "check_out": "2026-12-25",
       "number_of_rooms": 1,
       "guests": 2,
       "rate_type": "refundable",
@@ -148,8 +148,8 @@
       "guest_email": "test.guest3@example.com",
       "guest_name": "Test Guest Three",
       "property_id": "PR-5003",
-      "check_in": "2026-12-25",
-      "check_out": "2026-12-27",
+      "check_in": "2026-12-26",
+      "check_out": "2026-12-28",
       "number_of_rooms": 1,
       "guests": 1,
       "rate_type": "non_refundable",
@@ -252,3 +252,4 @@
     }
   ]
 }
+

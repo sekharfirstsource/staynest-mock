@@ -1,4 +1,4 @@
-{
+﻿{
     "success":  true,
     "message":  "Booking SN740102 has been cancelled successfully and the guest has been notified.",
     "booking_id":  "SN740102",
@@ -7,8 +7,8 @@
     "property_id":  "PR-5001",
     "property_name":  "Taj Residency Heights",
     "host_id":  "HST-5001",
-    "check_in":  "2026-12-25",
-    "check_out":  "2026-12-28",
+    "check_in":  "2026-12-26",
+    "check_out":  "2026-12-29",
     "refund":  {
                    "amount":  320,
                    "currency":  "GBP",
@@ -19,7 +19,7 @@
                                "sent":  true,
                                "guest_name":  "Emily Carter",
                                "channel":  "Email and SMS",
-                               "message":  "Hi Emily Carter, we are sorry to inform you that your StayNest booking SN740102 at Taj Residency Heights for Dec 25 - Dec 28, 2026 has been cancelled by the host. A full refund of GBP 320 will be returned to your original payment method within 5-7 business days."
+                               "message":  "Hi Emily Carter, we are sorry to inform you that your StayNest booking SN740102 at Taj Residency Heights for Dec 26 - Dec 29, 2026 has been cancelled by the host. A full refund of GBP 320 will be returned to your original payment method within 5-7 business days."
                            },
     "cancelled_at":  "2026-12-19T10:00:00Z"
 }

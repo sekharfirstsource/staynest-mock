@@ -13,7 +13,7 @@ This document covers the local server. See [SERVER_SETUP.md](SERVER_SETUP.md) fo
 
 | Feature | Method | Endpoint | Description |
 |---|---|---|---|
-| **Search properties by city** | GET | `/api/v1/properties/search/{city}.json` | Returns properties, rates, and availability (Dec 21-28) |
+| **Search properties by city** | GET | `/api/v1/properties/search/{city}.json` | Returns properties, rates, and availability (Dec 22-29) |
 | **Get property details** | GET | `/api/v1/properties/{property_id}` | Full property information |
 | **Confirm booking** | GET | `/api/v1/bookings/confirm.json` | Returns booking confirmation with success status |
 | **Get booking status** | GET | `/api/v1/bookings/{booking_id}.json` | Retrieve booking details and status |
@@ -28,7 +28,7 @@ This document covers the local server. See [SERVER_SETUP.md](SERVER_SETUP.md) fo
 - `Kolkata` (Kolkata Heritage House) - £48/night
 - `Barcelona` (Gothic Quarter Apartment) - £75/night
 
-**Availability:** December 21-28, 2026 (8 days)
+**Availability:** December 22-29, 2026 (8 days)
 
 ### Create Booking Request Body
 ```json

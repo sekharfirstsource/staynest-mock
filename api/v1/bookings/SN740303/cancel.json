@@ -1,4 +1,4 @@
-{
+﻿{
     "success":  true,
     "message":  "Booking SN740303 has been cancelled successfully and the guest has been notified.",
     "booking_id":  "SN740303",
@@ -7,8 +7,8 @@
     "property_id":  "PR-5012",
     "property_name":  "Eixample Terrace Suite",
     "host_id":  "HST-5003",
-    "check_in":  "2026-12-22",
-    "check_out":  "2026-12-26",
+    "check_in":  "2026-12-23",
+    "check_out":  "2026-12-27",
     "refund":  {
                    "amount":  585,
                    "currency":  "GBP",
@@ -19,7 +19,7 @@
                                "sent":  true,
                                "guest_name":  "Marco Rossi",
                                "channel":  "Email and SMS",
-                               "message":  "Hi Marco Rossi, we are sorry to inform you that your StayNest booking SN740303 at Eixample Terrace Suite for Dec 22 - Dec 26, 2026 has been cancelled by the host. A full refund of GBP 585 will be returned to your original payment method within 5-7 business days."
+                               "message":  "Hi Marco Rossi, we are sorry to inform you that your StayNest booking SN740303 at Eixample Terrace Suite for Dec 23 - Dec 27, 2026 has been cancelled by the host. A full refund of GBP 585 will be returned to your original payment method within 5-7 business days."
                            },
     "cancelled_at":  "2026-12-19T10:00:00Z"
 }

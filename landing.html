@@ -50,7 +50,19 @@
         }
 
         .logo {
-            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            height: 50px;
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
             font-weight: 800;
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             -webkit-background-clip: text;
@@ -332,7 +344,8 @@
 
         .city-image {
             height: 200px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background-size: cover;
+            background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -348,7 +361,14 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent);
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 100%);
+            z-index: 1;
+        }
+
+        .city-image-emoji {
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
         }
 
         .city-details {
@@ -640,6 +660,157 @@
             font-size: 0.9rem;
         }
 
+        /* ===== MOBILE MOCKUP ===== */
+        .mobile-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 4rem 2rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+        }
+
+        .mobile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .mobile-text h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .mobile-text p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .mobile-features {
+            list-style: none;
+        }
+
+        .mobile-features li {
+            padding: 0.8rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .mobile-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .mobile-mockup {
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-frame {
+            width: 280px;
+            height: 580px;
+            background: #000;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            border: 8px solid #1a1a2e;
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 35px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+        }
+
+        .screen-header h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .screen-header p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .screen-content {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .screen-card {
+            background: var(--light);
+            padding: 0.8rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .screen-card-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .screen-card-text {
+            font-size: 0.65rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .screen-button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            cursor: pointer;
+        }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             .hero h1 {
@@ -674,6 +845,14 @@
                 height: 150px;
                 font-size: 2.5rem;
             }
+
+            .mobile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-text h3 {
+                font-size: 1.5rem;
+            }
         }
 
         /* ===== ANIMATIONS ===== */
@@ -701,7 +880,9 @@
     <!-- HEADER -->
     <header>
         <div class="header-wrapper">
-            <div class="logo">🏨 StayNest</div>
+            <div class="logo">
+                <img src="assets/logo.png" alt="StayNest Logo" style="height: 50px; width: auto;">
+            </div>
             <nav>
                 <a href="#about">About</a>
                 <a href="#cities">Explore</a>
@@ -775,7 +956,7 @@
                 <div class="cities-grid">
                     <!-- Hyderabad -->
                     <div class="city-card">
-                        <div class="city-image">🕌</div>
+                        <div class="city-image" style="background-image: url('https://images.unsplash.com/photo-1551161242-b5af797b7233?w=400&q=80');"><span class="city-image-emoji">🕌</span></div>
                         <div class="city-details">
                             <div class="city-header">
                                 <div class="city-name">Hyderabad</div>
@@ -795,7 +976,7 @@
 
                     <!-- Mumbai -->
                     <div class="city-card">
-                        <div class="city-image">🌊</div>
+                        <div class="city-image" style="background-image: url('https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=400&q=80');"><span class="city-image-emoji">🌊</span></div>
                         <div class="city-details">
                             <div class="city-header">
                                 <div class="city-name">Mumbai</div>
@@ -815,7 +996,7 @@
 
                     <!-- Delhi -->
                     <div class="city-card">
-                        <div class="city-image">🏛️</div>
+                        <div class="city-image" style="background-image: url('https://images.unsplash.com/photo-1587474260584-136574528ed5?w=400&q=80');"><span class="city-image-emoji">🏛️</span></div>
                         <div class="city-details">
                             <div class="city-header">
                                 <div class="city-name">Delhi</div>

@@ -1,16 +1,16 @@
-{
+﻿{
     "property_id":  "PR-5003",
     "property_name":  "Gothic Quarter Apartment",
     "host_id":  "HST-5003",
     "booking_count":  2,
-    "bookings_summary":  "SN740301 - Lucas Martin, Dec 21 - Dec 24, 2026 (Confirmed); SN740302 - Aisha Patel, Dec 24 - Dec 28, 2026 (Confirmed)",
+    "bookings_summary":  "SN740301 - Lucas Martin, Dec 22 - Dec 25, 2026 (Confirmed); SN740302 - Aisha Patel, Dec 25 - Dec 29, 2026 (Confirmed)",
     "bookings":  [
                      {
                          "booking_id":  "SN740301",
                          "guest_name":  "Lucas Martin",
-                         "check_in":  "2026-12-21",
-                         "check_out":  "2026-12-24",
-                         "dates_display":  "Dec 21 - Dec 24, 2026",
+                         "check_in":  "2026-12-22",
+                         "check_out":  "2026-12-25",
+                         "dates_display":  "Dec 22 - Dec 25, 2026",
                          "guests":  2,
                          "rooms":  1,
                          "status":  "Confirmed",
@@ -20,9 +20,9 @@
                      {
                          "booking_id":  "SN740302",
                          "guest_name":  "Aisha Patel",
-                         "check_in":  "2026-12-24",
-                         "check_out":  "2026-12-28",
-                         "dates_display":  "Dec 24 - Dec 28, 2026",
+                         "check_in":  "2026-12-25",
+                         "check_out":  "2026-12-29",
+                         "dates_display":  "Dec 25 - Dec 29, 2026",
                          "guests":  2,
                          "rooms":  1,
                          "status":  "Confirmed",

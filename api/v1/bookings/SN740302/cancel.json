@@ -1,4 +1,4 @@
-{
+﻿{
     "success":  true,
     "message":  "Booking SN740302 has been cancelled successfully and the guest has been notified.",
     "booking_id":  "SN740302",
@@ -7,8 +7,8 @@
     "property_id":  "PR-5003",
     "property_name":  "Gothic Quarter Apartment",
     "host_id":  "HST-5003",
-    "check_in":  "2026-12-24",
-    "check_out":  "2026-12-28",
+    "check_in":  "2026-12-25",
+    "check_out":  "2026-12-29",
     "refund":  {
                    "amount":  330,
                    "currency":  "GBP",
@@ -19,7 +19,7 @@
                                "sent":  true,
                                "guest_name":  "Aisha Patel",
                                "channel":  "Email and SMS",
-                               "message":  "Hi Aisha Patel, we are sorry to inform you that your StayNest booking SN740302 at Gothic Quarter Apartment for Dec 24 - Dec 28, 2026 has been cancelled by the host. A full refund of GBP 330 will be returned to your original payment method within 5-7 business days."
+                               "message":  "Hi Aisha Patel, we are sorry to inform you that your StayNest booking SN740302 at Gothic Quarter Apartment for Dec 25 - Dec 29, 2026 has been cancelled by the host. A full refund of GBP 330 will be returned to your original payment method within 5-7 business days."
                            },
     "cancelled_at":  "2026-12-19T10:00:00Z"
 }

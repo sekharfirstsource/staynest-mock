@@ -1,4 +1,4 @@
-{
+﻿{
     "success":  true,
     "message":  "Booking SN740103 has been cancelled successfully and the guest has been notified.",
     "booking_id":  "SN740103",
@@ -7,8 +7,8 @@
     "property_id":  "PR-5009",
     "property_name":  "Charminar View Loft",
     "host_id":  "HST-5001",
-    "check_in":  "2026-12-22",
-    "check_out":  "2026-12-25",
+    "check_in":  "2026-12-23",
+    "check_out":  "2026-12-26",
     "refund":  {
                    "amount":  135,
                    "currency":  "GBP",
@@ -19,7 +19,7 @@
                                "sent":  true,
                                "guest_name":  "Vikram Rao",
                                "channel":  "Email and SMS",
-                               "message":  "Hi Vikram Rao, we are sorry to inform you that your StayNest booking SN740103 at Charminar View Loft for Dec 22 - Dec 25, 2026 has been cancelled by the host. A full refund of GBP 135 will be returned to your original payment method within 5-7 business days."
+                               "message":  "Hi Vikram Rao, we are sorry to inform you that your StayNest booking SN740103 at Charminar View Loft for Dec 23 - Dec 26, 2026 has been cancelled by the host. A full refund of GBP 135 will be returned to your original payment method within 5-7 business days."
                            },
     "cancelled_at":  "2026-12-19T10:00:00Z"
 }
