@@ -1,0 +1,12 @@
+{
+  "booking_id": "SN482913",
+  "status": "Booking confirmed",
+  "status_message": "Your booking is confirmed. The host has accepted your stay.",
+  "property_name": "Lakeview Cottage",
+  "check_in": "2027-01-10",
+  "check_out": "2027-01-13",
+  "guests": 2,
+  "total": 440.00,
+  "currency": "GBP",
+  "updated_at": "2026-12-14T16:45:00Z"
+}

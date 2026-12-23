@@ -1,0 +1,12 @@
+{
+  "booking_id": "SN604237",
+  "status": "Not yet confirmed",
+  "status_message": "Your booking request has been sent to the host. The host has not confirmed it yet.",
+  "property_name": "Harbour View Studio",
+  "check_in": "2027-02-05",
+  "check_out": "2027-02-08",
+  "guests": 2,
+  "total": 285.00,
+  "currency": "GBP",
+  "updated_at": "2026-12-15T10:05:00Z"
+}

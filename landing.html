@@ -1,0 +1,1117 @@
+﻿<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayNest | Book Anywhere, Stay Everywhere in India</title>
+    <meta name="description" content="StayNest offers verified stays across eight Indian cities with transparent rupee pricing and a 24/7 AI voice agent for bookings and support.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --indigo: #1E2A5A;
+            --indigo-deep: #141C40;
+            --marigold: #F2A516;
+            --marigold-soft: #FFF3D6;
+            --rani: #B8195A;
+            --peacock: #0E7C7B;
+            --paper: #FFFDF8;
+            --sand: #F5EEE2;
+            --ink: #1B1F2E;
+            --muted: #5B6075;
+            --line: #E5DED1;
+            --display: 'Rozha One', Georgia, 'Times New Roman', serif;
+            --body: 'Mukta', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --radius-lg: 22px;
+            --radius-md: 14px;
+        }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body { font-family: var(--body); font-size: 1.05rem; line-height: 1.65; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        button { font-family: inherit; }
+        :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 6px; }
+        .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* ===== BUTTONS ===== */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.6rem; border-radius: 999px; border: 2px solid transparent; font-weight: 700; font-size: 1rem; cursor: pointer; text-decoration: none; transition: transform .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(0); }
+        .btn-gold { background: var(--marigold); color: var(--indigo-deep); box-shadow: 0 8px 22px rgba(242,165,22,.35); }
+        .btn-gold:hover { background: #FFB72E; }
+        .btn-indigo { background: var(--indigo); color: #fff; }
+        .btn-indigo:hover { background: var(--indigo-deep); }
+        .btn-outline { border-color: currentColor; background: transparent; }
+        .btn-sm { padding: .55rem 1.1rem; font-size: .92rem; }
+
+        /* ===== HEADER ===== */
+        .site-header { position: sticky; top: 0; z-index: 100; background: rgba(255,253,248,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+        .site-header.scrolled { border-color: var(--line); box-shadow: 0 6px 24px rgba(20,28,64,.07); }
+        .header-inner { max-width: 1280px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .logo { display: flex; align-items: center; text-decoration: none; gap: 0.5rem; }
+        .logo img { height: 56px; width: auto; max-width: 200px; }
+        .logo-text { display: inline; font-family: var(--display); font-size: 1.5rem; color: var(--indigo); font-weight: 600; white-space: nowrap; }
+        .main-nav { display: flex; align-items: center; gap: 2rem; }
+        .main-nav a { text-decoration: none; font-weight: 500; position: relative; padding: .25rem 0; }
+        .main-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--marigold); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+        .main-nav a:hover::after, .main-nav a.active::after { transform: scaleX(1); }
+        .menu-toggle { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; color: var(--indigo); }
+        .menu-toggle span { display: block; width: 24px; height: 2px; background: currentColor; margin: 5px auto; transition: transform .3s, opacity .3s; }
+        .menu-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+        .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ===== HERO CAROUSEL ===== */
+        .hero { position: relative; min-height: min(92vh, 860px); color: #fff; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; background: var(--indigo-deep); touch-action: pan-y; }
+        .hero-slides { position: absolute; inset: 0; }
+        .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.08); transition: opacity 1.1s ease, transform 7s ease-out; }
+        .hero-slide.is-active { opacity: 1; transform: scale(1); }
+        .hero-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(20,28,64,.92) 0%, rgba(20,28,64,.62) 45%, rgba(20,28,64,.2) 100%), linear-gradient(0deg, rgba(20,28,64,.75) 0%, transparent 45%); }
+        .hero-word { position: absolute; right: -.5rem; top: 18%; z-index: 1; font-family: var(--display); font-size: clamp(4.5rem, 15vw, 14rem); line-height: .9; color: rgba(255,255,255,.13); white-space: nowrap; pointer-events: none; user-select: none; }
+        .hero-word.swap { animation: wordIn .9s cubic-bezier(.2,.7,.2,1); }
+        @keyframes wordIn { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: none; } }
+        .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1280px; margin: 0 auto; padding: 7rem 1.5rem 2.5rem; }
+        .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.7rem, 6.2vw, 5rem); line-height: 1.02; max-width: 11ch; letter-spacing: -.5px; }
+        .hero-lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 46ch; margin: 1.2rem 0 1.8rem; color: rgba(255,255,255,.9); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .hero-actions .btn-outline { color: #fff; }
+        .hero-actions .btn-outline:hover { background: rgba(255,255,255,.12); }
+
+        .hero-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; }
+        .hero-caption { border-left: 3px solid var(--marigold); padding-left: 1rem; min-height: 4.6rem; }
+        .hero-caption .cap-hotel { font-weight: 700; font-size: 1.15rem; }
+        .hero-caption .cap-meta { color: rgba(255,255,255,.8); font-size: .98rem; }
+        .hero-caption .cap-price { color: var(--marigold); font-weight: 700; }
+        .hero-caption.swap { animation: capIn .6s ease; }
+        @keyframes capIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        .hero-controls { display: flex; align-items: center; gap: 1rem; }
+        .hero-count { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 4.5ch; text-align: center; }
+        .hero-progress { width: 140px; height: 3px; background: rgba(255,255,255,.25); border-radius: 3px; overflow: hidden; }
+        .hero-progress span { display: block; height: 100%; width: 0; background: var(--marigold); }
+        .round-btn { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; border: 1.5px solid rgba(255,255,255,.55); background: rgba(255,255,255,.08); color: #fff; transition: background .2s, transform .2s; }
+        .round-btn:hover { background: rgba(255,255,255,.2); transform: scale(1.06); }
+        .round-btn svg { width: 20px; height: 20px; }
+        .round-btn.dark { border-color: var(--indigo); color: var(--indigo); background: #fff; }
+        .round-btn.dark:hover { background: var(--indigo); color: #fff; }
+
+        /* ===== SEARCH PANEL ===== */
+        .search-panel { position: relative; z-index: 3; margin-top: 2rem; background: #fff; color: var(--ink); border-radius: var(--radius-lg); padding: 1rem; display: grid; grid-template-columns: 1.4fr 1fr 1fr .8fr auto; gap: .75rem; box-shadow: 0 24px 60px rgba(10,14,36,.35); }
+        .field { display: flex; flex-direction: column; gap: .15rem; padding: .45rem .9rem; border-radius: var(--radius-md); background: var(--sand); }
+        .field label { font-size: .82rem; font-weight: 600; color: var(--muted); }
+        .field input, .field select { border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--ink); padding: .1rem 0; width: 100%; outline: none; }
+        .field:focus-within { box-shadow: 0 0 0 2px var(--marigold); }
+        .search-panel .btn { border-radius: var(--radius-md); padding: .9rem 1.8rem; }
+
+        /* ===== TICKER ===== */
+        .ticker { background: var(--indigo-deep); color: #fff; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(255,255,255,.08); }
+        .ticker-track { display: inline-flex; gap: 2.5rem; padding: .95rem 0; animation: ticker 45s linear infinite; }
+        .ticker:hover .ticker-track { animation-play-state: paused; }
+        .ticker-track span { display: inline-flex; align-items: center; gap: 2.5rem; font-weight: 500; }
+        .ticker-track span::after { content: '\25C6'; color: var(--marigold); font-size: .7rem; }
+        @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* ===== SECTIONS ===== */
+        .block { padding: 6rem 0; }
+        .block-sand { background: var(--sand); }
+        .section-head { max-width: 640px; margin-bottom: 2.75rem; }
+        .section-head h2, .about-text h2, .agent-text h2, .cta h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.08; color: var(--indigo); }
+        .section-head p { color: var(--muted); font-size: 1.12rem; margin-top: .7rem; }
+        .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .head-row .section-head { margin-bottom: 0; }
+
+        /* ===== ABOUT ===== */
+        .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: center; }
+        .about-text p { margin-top: 1.1rem; color: #3A3F52; max-width: 58ch; }
+        .about-text strong { color: var(--indigo); }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid var(--indigo); }
+        .stat { padding: 1.8rem 1.2rem; border-bottom: 1px solid var(--line); }
+        .stat:nth-child(odd) { border-right: 1px solid var(--line); }
+        .stat-num { font-family: var(--display); font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; color: var(--indigo); font-variant-numeric: tabular-nums; }
+        .stat-label { color: var(--muted); margin-top: .5rem; font-weight: 500; }
+
+        /* ===== DESTINATIONS CAROUSEL ===== */
+        .chips { display: flex; gap: .6rem; flex-wrap: wrap; }
+        .chip { border: 1.5px solid var(--indigo); background: transparent; color: var(--indigo); border-radius: 999px; padding: .45rem 1.15rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+        .chip:hover { background: rgba(30,42,90,.08); }
+        .chip.is-active { background: var(--indigo); color: #fff; }
+        .dest-nav { display: flex; gap: .6rem; }
+        .dest-viewport { position: relative; }
+        .dest-track { position: relative; display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .5rem .25rem 1.75rem; scrollbar-width: none; }
+        .dest-track::-webkit-scrollbar { display: none; }
+        .dest-card { flex: 0 0 clamp(280px, 31%, 380px); scroll-snap-align: start; background: #fff; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease, outline-color .3s; outline: 3px solid transparent; outline-offset: 3px; }
+        .dest-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(20,28,64,.14); }
+        .dest-card.flash { outline-color: var(--marigold); animation: flash 1.2s ease 2; }
+        @keyframes flash { 50% { box-shadow: 0 0 0 10px rgba(242,165,22,.25); } }
+        .dest-card[hidden] { display: none; }
+        .dest-media { height: 240px; position: relative; background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; padding: 1rem 1.2rem; overflow: hidden; background-color: #f0f4f8; }
+        .dest-media::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,28,64,.05) 30%, rgba(20,28,64,.78) 100%); transition: opacity .3s; }
+        .dest-card:hover .dest-media { background-size: 110%; transform: scale(1.02); }
+        .dest-media::after { content: '📍'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; opacity: 0.3; z-index: 0; }
+        .dest-tags { position: relative; display: flex; gap: .4rem; flex-wrap: wrap; }
+        .dest-tags span { background: rgba(255,255,255,.92); color: var(--indigo); font-size: .78rem; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; }
+        .dest-media h3 { position: relative; z-index: 2; font-family: var(--display); font-weight: 500; font-size: 2.2rem; line-height: 1.1; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.3); }
+        .dest-media .state { position: relative; color: rgba(255,255,255,.85); font-size: .92rem; margin-top: .2rem; }
+        .dest-body { padding: 1.25rem 1.4rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+        .dest-blurb { color: var(--muted); font-size: .96rem; }
+        .hotel-name { font-weight: 700; font-size: 1.12rem; color: var(--indigo); margin-top: .3rem; }
+        .hotel-loc { display: flex; gap: .35rem; align-items: center; color: var(--muted); font-size: .95rem; }
+        .hotel-loc svg { width: 16px; height: 16px; flex: none; color: var(--rani); }
+        .hotel-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; border-top: 1px dashed var(--line); padding-top: .9rem; margin-top: auto; }
+        .rooms { font-size: .92rem; color: var(--muted); }
+        .price { font-family: var(--display); font-size: 1.75rem; line-height: 1; color: var(--rani); text-align: right; }
+        .price small { display: block; font-family: var(--body); font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+        .avail { display: inline-flex; align-items: center; gap: .5rem; color: var(--peacock); font-weight: 600; font-size: .92rem; }
+        .avail::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--peacock); animation: pulse 2s ease infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(14,124,123,.5); } 70% { box-shadow: 0 0 0 8px rgba(14,124,123,0); } 100% { box-shadow: 0 0 0 0 rgba(14,124,123,0); } }
+        .dest-body .btn { margin-top: .6rem; width: 100%; }
+        .dots { display: flex; justify-content: center; gap: .5rem; margin-top: .5rem; }
+        .dot { width: 10px; height: 10px; border-radius: 999px; border: 0; background: #CFC6B6; cursor: pointer; transition: width .3s, background .3s; padding: 0; }
+        .dot.is-active { width: 28px; background: var(--indigo); }
+
+        /* ===== HOW IT WORKS ===== */
+        .steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .steps-line { position: absolute; top: 28px; left: 12.5%; right: 12.5%; height: 3px; background: var(--line); border-radius: 3px; }
+        .steps-line span { display: block; height: 100%; width: 0; background: var(--marigold); border-radius: 3px; transition: width .6s ease; }
+        .step { background: none; border: 0; text-align: center; padding: 0 .75rem; cursor: pointer; color: inherit; font: inherit; }
+        .step-dot { position: relative; z-index: 1; width: 56px; height: 56px; margin: 0 auto 1.2rem; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid var(--line); font-family: var(--display); font-size: 1.5rem; color: var(--muted); transition: background .4s, border-color .4s, color .4s, transform .4s; }
+        .step.is-done .step-dot { border-color: var(--marigold); color: var(--indigo); }
+        .step.is-active .step-dot { background: var(--marigold); border-color: var(--marigold); color: var(--indigo-deep); transform: scale(1.12); }
+        .step h3 { font-size: 1.2rem; color: var(--indigo); margin-bottom: .4rem; }
+        .step p { color: var(--muted); font-size: .98rem; max-width: 30ch; margin: 0 auto; transition: color .4s; }
+        .step.is-active p { color: var(--ink); }
+
+        /* ===== AI AGENT ===== */
+        .agent { background: var(--indigo-deep); color: #fff; overflow: hidden; position: relative; }
+        .agent::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(242,165,22,.12) 1.5px, transparent 1.5px); background-size: 26px 26px; pointer-events: none; }
+        .agent-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+        .agent-text h2 { color: #fff; }
+        .agent-text > p { color: rgba(255,255,255,.82); margin: 1rem 0 1.6rem; max-width: 52ch; font-size: 1.1rem; }
+        .agent-list { list-style: none; display: grid; gap: .9rem; margin-bottom: 2rem; }
+        .agent-list li { display: flex; gap: .8rem; align-items: flex-start; }
+        .agent-list svg { width: 22px; height: 22px; color: var(--marigold); flex: none; margin-top: .2rem; }
+        .phone-wrap { display: flex; justify-content: center; }
+        .phone { width: 300px; height: 600px; border-radius: 46px; background: #0B1030; padding: 12px; border: 2px solid rgba(255,255,255,.14); box-shadow: 0 30px 80px rgba(0,0,0,.45); position: relative; }
+        .phone::before { content: ''; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; background: #0B1030; border-radius: 20px; z-index: 3; }
+        .phone-screen { height: 100%; border-radius: 36px; background: var(--paper); overflow: hidden; display: flex; flex-direction: column; color: var(--ink); }
+        .phone-top { background: var(--indigo); color: #fff; padding: 3rem 1rem .9rem; display: flex; align-items: center; gap: .7rem; }
+        .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--marigold); color: var(--indigo-deep); display: grid; place-items: center; font-family: var(--display); font-size: 1.2rem; }
+        .phone-top strong { display: block; font-size: .95rem; line-height: 1.2; }
+        .phone-top small { font-size: .78rem; color: rgba(255,255,255,.8); display: flex; align-items: center; gap: .35rem; }
+        .phone-top small::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; }
+        .chat-body { flex: 1; padding: .9rem .75rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .5rem; overflow: hidden; }
+        .msg { max-width: 84%; padding: .55rem .8rem; border-radius: 16px; font-size: .84rem; line-height: 1.4; animation: pop .35s ease; }
+        @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+        .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+        .msg.user { align-self: flex-end; background: var(--indigo); color: #fff; border-bottom-right-radius: 4px; }
+        .msg.confirm { background: var(--marigold-soft); border: 1px solid #F3D48D; }
+        .msg.confirm b { display: block; color: var(--peacock); font-size: .9rem; }
+        .typing { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: .65rem .8rem; display: flex; gap: 4px; }
+        .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce 1.2s infinite; }
+        .typing i:nth-child(2) { animation-delay: .15s; }
+        .typing i:nth-child(3) { animation-delay: .3s; }
+        @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+        .phone-input { display: flex; align-items: center; gap: .5rem; padding: .7rem .8rem 1.1rem; border-top: 1px solid var(--line); }
+        .phone-input span { flex: 1; background: var(--sand); border-radius: 999px; padding: .5rem .9rem; font-size: .8rem; color: var(--muted); }
+        .mic { width: 38px; height: 38px; border-radius: 50%; background: var(--marigold); display: grid; place-items: center; color: var(--indigo-deep); animation: micPulse 2.4s ease infinite; }
+        .mic svg { width: 18px; height: 18px; }
+        @keyframes micPulse { 0% { box-shadow: 0 0 0 0 rgba(242,165,22,.6); } 70% { box-shadow: 0 0 0 12px rgba(242,165,22,0); } 100% { box-shadow: 0 0 0 0 rgba(242,165,22,0); } }
+
+        /* ===== FEATURES ===== */
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+        .feature { padding: 2.2rem 2rem 2.2rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 1.1rem; align-items: flex-start; }
+        .feature:not(:nth-child(3n+1)) { padding-left: 2rem; border-left: 1px solid var(--line); }
+        .feature-icon { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--marigold-soft); color: var(--rani); display: grid; place-items: center; transition: transform .3s, background .3s; }
+        .feature:hover .feature-icon { transform: rotate(-8deg) scale(1.08); background: var(--marigold); color: var(--indigo-deep); }
+        .feature-icon svg { width: 26px; height: 26px; }
+        .feature h3 { font-size: 1.18rem; color: var(--indigo); margin-bottom: .3rem; }
+        .feature p { color: var(--muted); font-size: .98rem; }
+
+        /* ===== TESTIMONIALS ===== */
+        .quotes-wrap { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
+        .quotes { display: grid; }
+        .quote { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(24px); transition: opacity .6s ease, transform .6s ease, visibility .6s; }
+        .quote.is-active { opacity: 1; visibility: visible; transform: none; }
+        .quote blockquote { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.25; color: var(--indigo); max-width: 30ch; }
+        .quote blockquote::before { content: '\201C'; display: block; font-size: 4rem; line-height: .6; color: var(--marigold); margin-bottom: .6rem; }
+        .quote figcaption { margin-top: 1.4rem; font-weight: 600; }
+        .quote figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: .95rem; }
+        .quote-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
+        .quote-controls .dots { margin: 0; }
+
+        /* ===== CTA ===== */
+        .cta { background: var(--indigo); color: #fff; border-radius: 28px; padding: 4rem 3rem; display: grid; grid-template-columns: 1.4fr auto; gap: 2rem; align-items: center; position: relative; overflow: hidden; }
+        .cta::after { content: ''; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; border: 40px solid rgba(242,165,22,.18); }
+        .cta h2 { color: #fff; }
+        .cta p { color: rgba(255,255,255,.85); margin-top: .8rem; font-size: 1.1rem; max-width: 52ch; }
+        .cta .btn { position: relative; z-index: 1; }
+
+        /* ===== API ===== */
+        .api-list { display: grid; gap: .8rem; }
+        .endpoint { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; align-items: center; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--peacock); border-radius: var(--radius-md); padding: 1.1rem 1.3rem; transition: transform .2s, box-shadow .2s; }
+        .endpoint:hover { transform: translateX(4px); box-shadow: 0 8px 20px rgba(20,28,64,.08); }
+        .method { background: var(--peacock); color: #fff; font-weight: 700; font-size: .8rem; padding: .25rem .65rem; border-radius: 6px; }
+        .endpoint code { font-family: 'Courier New', Courier, monospace; font-size: .95rem; color: var(--ink); overflow-wrap: anywhere; }
+        .endpoint p { grid-column: 2; color: var(--muted); font-size: .94rem; }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--indigo-deep); color: #fff; padding: 4rem 0 2rem; margin-top: 6rem; }
+        .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+        .footer-brand { font-family: var(--display); font-size: 1.8rem; }
+        footer p { color: rgba(255,255,255,.7); }
+        footer h4 { font-size: 1.05rem; margin-bottom: 1rem; color: var(--marigold); font-weight: 600; }
+        footer ul { list-style: none; }
+        footer li a { display: inline-block; color: rgba(255,255,255,.72); text-decoration: none; margin-bottom: .7rem; transition: color .2s; }
+        footer li a:hover { color: #fff; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.6rem; text-align: center; font-size: .92rem; }
+
+        /* ===== TOAST & BACK TO TOP ===== */
+        .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 140%); z-index: 200; background: var(--ink); color: #fff; padding: .9rem 1.3rem; border-radius: var(--radius-md); box-shadow: 0 16px 40px rgba(0,0,0,.25); max-width: min(92vw, 520px); font-size: .98rem; transition: transform .4s cubic-bezier(.2,.8,.2,1); border-left: 4px solid var(--marigold); }
+        .toast.show { transform: translate(-50%, 0); }
+        .to-top { position: fixed; right: 1.25rem; bottom: 6rem; z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--indigo); color: #fff; display: grid; place-items: center; cursor: pointer; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s; box-shadow: 0 8px 20px rgba(20,28,64,.3); }
+        .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+        .to-top svg { width: 20px; height: 20px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .search-panel { grid-template-columns: 1fr 1fr; }
+            .search-panel .field:first-child { grid-column: 1 / -1; }
+            .search-panel .btn { grid-column: 1 / -1; }
+            .features { grid-template-columns: 1fr 1fr; }
+            .feature, .feature:not(:nth-child(3n+1)) { padding: 2rem 1.5rem 2rem 0; border-left: 0; }
+            .feature:nth-child(even) { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 860px) {
+            .menu-toggle { display: block; }
+            .main-nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.5rem 1.5rem; border-bottom: 1px solid var(--line); box-shadow: 0 16px 30px rgba(20,28,64,.1); display: none; }
+            .menu-open .main-nav { display: flex; }
+            .main-nav a { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+            .main-nav a::after { display: none; }
+            .main-nav .btn { margin-top: 1rem; }
+            .about-grid, .agent-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .steps { grid-template-columns: 1fr; gap: 1.8rem; }
+            .steps-line { display: none; }
+            .step { display: grid; grid-template-columns: 56px 1fr; gap: 0 1.2rem; text-align: left; padding: 0; }
+            .step-dot { margin: 0; grid-row: span 2; }
+            .step p { margin: 0; }
+            .quotes-wrap { grid-template-columns: 1fr; }
+            .quote-controls { flex-direction: row; justify-content: space-between; align-items: center; }
+            .cta { grid-template-columns: 1fr; padding: 3rem 1.8rem; }
+            .dest-card { flex-basis: 82%; }
+        }
+        @media (max-width: 600px) {
+            .block { padding: 4.5rem 0; }
+            .hero-inner { padding-top: 5rem; }
+            .hero-bar { margin-top: 2rem; }
+            .hero-progress { width: 80px; }
+            .search-panel { grid-template-columns: 1fr; }
+            .features { grid-template-columns: 1fr; }
+            .feature, .feature:nth-child(even) { padding: 1.6rem 0; border-left: 0; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .endpoint { grid-template-columns: 1fr; }
+            .endpoint p { grid-column: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            html, .dest-track { scroll-behavior: auto; }
+            .ticker-track { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a href="#top" class="logo" aria-label="StayNest home">
+                <img src="assets/logo.png" alt="StayNest" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+                <span class="logo-text">StayNest</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="mainNav" aria-label="Main">
+                <a href="#about">About</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#how">How it works</a>
+                <a href="#agent">AI agent</a>
+                <a href="#features">Features</a>
+                <button class="btn btn-indigo btn-sm" data-open-chat>Chat now</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- HERO CAROUSEL -->
+        <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured stays">
+            <div class="hero-slides" id="heroSlides"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-word" id="heroWord" aria-hidden="true">Hyderabad</div>
+
+            <div class="hero-inner">
+                <h1>Book anywhere, stay everywhere</h1>
+                <p class="hero-lede">Verified stays across eight Indian cities, from Mumbai&rsquo;s seafront to the beaches of Goa. Clear rupee pricing, and an AI voice agent that&rsquo;s awake when you are.</p>
+                <div class="hero-actions">
+                    <a href="#destinations" class="btn btn-gold">Explore destinations</a>
+                    <button class="btn btn-outline" data-open-chat>Talk to the AI agent</button>
+                </div>
+
+                <div class="hero-bar">
+                    <div class="hero-caption" id="heroCaption" aria-live="polite"></div>
+                    <div class="hero-controls">
+                        <button class="round-btn" id="heroPrev" aria-label="Previous stay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <span class="hero-count" id="heroCount">01 / 08</span>
+                        <div class="hero-progress"><span id="heroProgress"></span></div>
+                        <button class="round-btn" id="heroNext" aria-label="Next stay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <form class="search-panel" id="searchForm" aria-label="Find a stay">
+                    <div class="field">
+                        <label for="sCity">Destination</label>
+                        <select id="sCity"></select>
+                    </div>
+                    <div class="field">
+                        <label for="sIn">Check-in</label>
+                        <input type="date" id="sIn" value="2026-12-22">
+                    </div>
+                    <div class="field">
+                        <label for="sOut">Check-out</label>
+                        <input type="date" id="sOut" value="2026-12-25">
+                    </div>
+                    <div class="field">
+                        <label for="sGuests">Guests</label>
+                        <select id="sGuests">
+                            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-gold">Search stays</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TICKER -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>Zero hidden charges</span><span>24/7 AI voice agent</span><span>100% verified properties</span><span>Instant booking confirmation</span><span>Eight Indian cities</span><span>Secure payments</span>
+                <span>Zero hidden charges</span><span>24/7 AI voice agent</span><span>100% verified properties</span><span>Instant booking confirmation</span><span>Eight Indian cities</span><span>Secure payments</span>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <section class="block" id="about">
+            <div class="wrap about-grid">
+                <div class="about-text">
+                    <h2>Stays you can trust, in the cities you love</h2>
+                    <p><strong>StayNest</strong> is a booking platform built for travel across India. Every property is checked by our team, every price is shown in rupees with nothing added at checkout, and our <strong>AI voice agent</strong> answers round the clock.</p>
+                    <p>Travelling for work, a family holiday, a wedding or a quick weekend away? Pick from curated stays in <strong>eight destinations</strong>, then book in a few taps or simply ask the agent to do it for you.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat"><div class="stat-num" data-count="8" data-suffix="">0</div><div class="stat-label">Indian cities covered</div></div>
+                    <div class="stat"><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">Verified properties</div></div>
+                    <div class="stat"><div class="stat-num" data-count="24" data-suffix="/7">0</div><div class="stat-label">AI voice support</div></div>
+                    <div class="stat"><div class="stat-num" data-count="0" data-prefix="&#8377;">&#8377;0</div><div class="stat-label">Hidden charges</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESTINATIONS CAROUSEL -->
+        <section class="block block-sand" id="destinations">
+            <div class="wrap">
+                <div class="head-row">
+                    <div class="section-head">
+                        <h2>Explore our destinations</h2>
+                        <p>Hand-picked stays across India, all open for 22&ndash;29 December.</p>
+                    </div>
+                    <div class="dest-nav">
+                        <button class="round-btn dark" id="destPrev" aria-label="Scroll destinations left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <button class="round-btn dark" id="destNext" aria-label="Scroll destinations right">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="chips" role="group" aria-label="Filter destinations" style="margin-bottom:1.5rem;">
+                    <button class="chip is-active" data-filter="all">All cities</button>
+                    <button class="chip" data-filter="metro">Metro</button>
+                    <button class="chip" data-filter="heritage">Heritage</button>
+                    <button class="chip" data-filter="coastal">Coastal</button>
+                </div>
+                <div class="dest-viewport">
+                    <div class="dest-track" id="destTrack"></div>
+                </div>
+                <div class="dots" id="destDots" role="group" aria-label="Choose destination"></div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="block" id="how">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>How it works</h2>
+                    <p>Four steps from first question to confirmed booking.</p>
+                </div>
+                <div class="steps" id="steps">
+                    <div class="steps-line"><span id="stepsFill"></span></div>
+                    <button class="step is-active">
+                        <span class="step-dot">1</span>
+                        <h3>Chat and explore</h3>
+                        <p>Tell the AI agent where you&rsquo;re headed and what you need. It suggests the best matches.</p>
+                    </button>
+                    <button class="step">
+                        <span class="step-dot">2</span>
+                        <h3>Pick your stay</h3>
+                        <p>Compare properties, check availability and read guest reviews before you decide.</p>
+                    </button>
+                    <button class="step">
+                        <span class="step-dot">3</span>
+                        <h3>Choose your dates</h3>
+                        <p>Select check-in and check-out. The total you see is the total you pay.</p>
+                    </button>
+                    <button class="step">
+                        <span class="step-dot">4</span>
+                        <h3>Confirm and relax</h3>
+                        <p>Get your booking ID instantly. Track it any time through the agent or the app.</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI AGENT -->
+        <section class="block agent" id="agent">
+            <div class="wrap agent-grid">
+                <div class="agent-text">
+                    <h2>Your booking assistant, on call 24/7</h2>
+                    <p>Speak or type in plain English. The StayNest agent finds rooms, quotes the full price, books and tracks your stay without a single form.</p>
+                    <ul class="agent-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Searches live availability across all eight cities</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Quotes the complete price in rupees, upfront</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Confirms bookings and shares your booking ID instantly</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tracks booking status whenever you ask</li>
+                    </ul>
+                    <button class="btn btn-gold" data-open-chat>Start a conversation</button>
+                </div>
+                <div class="phone-wrap">
+                    <div class="phone" aria-label="Example conversation with the StayNest AI agent" role="img">
+                        <div class="phone-screen">
+                            <div class="phone-top">
+                                <div class="avatar">S</div>
+                                <div><strong>StayNest Agent</strong><small>Online now</small></div>
+                            </div>
+                            <div class="chat-body" id="chatBody"></div>
+                            <div class="phone-input">
+                                <span>Type or tap the mic&hellip;</span>
+                                <div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="block" id="features">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>Why travellers choose StayNest</h2>
+                    <p>What you get with every booking.</p>
+                </div>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+                        <div><h3>Book in minutes</h3><p>Search, compare and confirm in a few taps, or let the voice agent handle it.</p></div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.2-.3.7 3.1 2.8 1.6-1.3 2.9 1.3 2.9-2.8 1.6-.7 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.7-3.1-2.8-1.6L4.2 12 2.9 9.1l2.8-1.6.7-3.1 3.2.3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+                        <div><h3>Verified quality</h3><p>Every property is hand-picked and checked for comfort, cleanliness and safety.</p></div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
+                        <div><h3>Honest pricing</h3><p>Prices in rupees with no hidden charges. Competitive rates at every property.</p></div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></div>
+                        <div><h3>AI voice agent</h3><p>Help with bookings, questions and changes at any hour, by voice or chat.</p></div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+                        <div><h3>Pan-India reach</h3><p>Metros, heritage cities and the coast, all bookable from one place.</p></div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                        <div><h3>Safe and secure</h3><p>Your data is protected with enterprise-grade security and verified payment systems.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="block block-sand" id="reviews" aria-roledescription="carousel" aria-label="Guest reviews">
+            <div class="wrap quotes-wrap">
+                <div class="quotes" id="quotes">
+                    <figure class="quote is-active">
+                        <blockquote>Booked a villa in Goa for six of us just by talking to the agent. Took less than five minutes, and the price didn&rsquo;t change at checkout.</blockquote>
+                        <figcaption>Ananya Rao<span>Family holiday, Baga Beach</span></figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>My flight into Hyderabad landed at 2 a.m. and I still got a room confirmed before I reached the baggage belt.</blockquote>
+                        <figcaption>Karthik Menon<span>Business trip, Banjara Hills</span></figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>The haveli in Jaipur was exactly as shown. Lovely courtyard, warm hosts, and walking distance to the old city.</blockquote>
+                        <figcaption>Priya Sharma<span>Weekend getaway, Pink City</span></figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>I track all my team&rsquo;s bookings through the agent. One booking ID and it tells me everything.</blockquote>
+                        <figcaption>Rohan Desai<span>Travel coordinator, Mumbai</span></figcaption>
+                    </figure>
+                </div>
+                <div class="quote-controls">
+                    <div style="display:flex;gap:.6rem;">
+                        <button class="round-btn dark" id="quotePrev" aria-label="Previous review">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <button class="round-btn dark" id="quoteNext" aria-label="Next review">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                    <div class="dots" id="quoteDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="block">
+            <div class="wrap">
+                <div class="cta">
+                    <div>
+                        <h2>Ready to book your next stay?</h2>
+                        <p>Join thousands of travellers across India who book with StayNest. Tell the agent where you&rsquo;re going and it&rsquo;ll take it from there.</p>
+                    </div>
+                    <button class="btn btn-gold" data-open-chat>Start booking</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- API DOCUMENTATION -->
+        <section class="block" id="api" style="padding-top:0;">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>API documentation</h2>
+                    <p>For developers integrating with StayNest.</p>
+                </div>
+                <div class="api-list">
+                    <div class="endpoint">
+                        <span class="method">GET</span><code>/api/v1/properties/search/{city}.json</code>
+                        <p>Search properties by city with real-time availability</p>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method">GET</span><code>/api/v1/properties/{property_id}</code>
+                        <p>Get detailed property information and amenities</p>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method">GET</span><code>/api/v1/bookings/confirm.json</code>
+                        <p>Confirm a booking and receive a booking ID with success status</p>
+                    </div>
+                    <div class="endpoint">
+                        <span class="method">GET</span><code>/api/v1/bookings/{booking_id}.json</code>
+                        <p>Track booking status and retrieve confirmation details</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">StayNest</div>
+                    <p style="margin-top:.6rem;max-width:32ch;">Book anywhere, stay everywhere. Verified stays across India.</p>
+                </div>
+                <div>
+                    <h4>Quick links</h4>
+                    <ul>
+                        <li><a href="#destinations">Explore cities</a></li>
+                        <li><a href="#how">How it works</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#api">API docs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Terms and conditions</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help centre</a></li>
+                        <li><a href="#" data-open-chat>Chat with us</a></li>
+                        <li><a href="#">Status page</a></li>
+                        <li><a href="#">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 StayNest. All rights reserved. Powered by Firstsource Solutions.</p>
+                <p style="margin-top:.4rem;font-size:.85rem;">Synthetic data for demonstration purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        var RUPEE = '\u20B9';
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var AVAIL_FROM = '2026-12-22', AVAIL_TO = '2026-12-29';
+
+        var cities = [
+            { id: 'hyderabad', city: 'Hyderabad', state: 'Telangana', hotel: 'Taj Residency Heights', area: 'Banjara Hills', rooms: 2, guests: 4, price: 5500, tags: ['metro'],
+              blurb: 'Biryani trails, Charminar evenings and the buzz of HITEC City.',
+              img: 'https://images.unsplash.com/photo-1551161242-b5af797b7233', grad: 'linear-gradient(135deg,#1E2A5A,#0E7C7B)' },
+            { id: 'mumbai', city: 'Mumbai', state: 'Maharashtra', hotel: 'Marina Bay Suites', area: 'Worli Seafront', rooms: 1, guests: 3, price: 6600, tags: ['metro', 'coastal'],
+              blurb: 'Sea-link views, Marine Drive sunsets and the city that never sleeps.',
+              img: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f', grad: 'linear-gradient(135deg,#141C40,#3B5BA9)' },
+            { id: 'delhi', city: 'Delhi', state: 'National Capital Territory', hotel: 'Delhi Palace Resort', area: 'Connaught Place', rooms: 3, guests: 5, price: 7700, tags: ['metro', 'heritage'],
+              blurb: 'Mughal monuments, Chandni Chowk food walks and wide colonial avenues.',
+              img: 'https://images.unsplash.com/photo-1587474260584-136574528ed5', grad: 'linear-gradient(135deg,#7A1E3A,#1E2A5A)' },
+            { id: 'bangalore', city: 'Bengaluru', state: 'Karnataka', hotel: 'Tech Park Suites', area: 'Koramangala', rooms: 1, guests: 3, price: 6000, tags: ['metro'],
+              blurb: 'Garden city greens, craft cafes and the startup capital of India.',
+              img: '', grad: 'linear-gradient(135deg,#0E7C7B,#2E8B57 60%,#F2A516)' },
+            { id: 'goa', city: 'Goa', state: 'Goa', hotel: 'Beach Paradise Villa', area: 'Baga Beach', rooms: 3, guests: 6, price: 8800, tags: ['coastal'],
+              blurb: 'Golden sands, Portuguese lanes and seafood by the shore.',
+              img: '', grad: 'linear-gradient(160deg,#F2A516 0%,#E0663A 45%,#0E7C7B 100%)' },
+            { id: 'jaipur', city: 'Jaipur', state: 'Rajasthan', hotel: 'Heritage Haveli', area: 'Pink City Centre', rooms: 2, guests: 4, price: 4900, tags: ['heritage'],
+              blurb: 'Rose-pink bazaars, hilltop forts and royal Rajasthani hospitality.',
+              img: '', grad: 'linear-gradient(135deg,#D9577A,#B8195A 55%,#F2A516)' },
+            { id: 'kolkata', city: 'Kolkata', state: 'West Bengal', hotel: 'Heritage House', area: 'South Kolkata', rooms: 1, guests: 3, price: 5200, tags: ['metro', 'heritage'],
+              blurb: 'Howrah Bridge, College Street books and the best mishti doi in town.',
+              img: '', grad: 'linear-gradient(135deg,#8A1C1C,#C2410C 50%,#F2A516)' },
+            { id: 'kochi', city: 'Kochi', state: 'Kerala', hotel: 'Backwater Bay Homestay', area: 'Fort Kochi', rooms: 1, guests: 2, price: 8200, tags: ['coastal', 'heritage'],
+              blurb: 'Chinese fishing nets, spice markets and calm backwater mornings.',
+              img: '', grad: 'linear-gradient(135deg,#0B5D3B,#0E7C7B 55%,#7CC47F)' }
+        ];
+
+        var tagNames = { metro: 'Metro', heritage: 'Heritage', coastal: 'Coastal' };
+        var ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+        function inr(n) { return RUPEE + n.toLocaleString('en-IN'); }
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function bgFor(c, w) { return c.img ? 'url(' + c.img + '?w=' + w + '&q=80), ' + c.grad : c.grad; }
+        function $(id) { return document.getElementById(id); }
+
+        /* ---------- Toast ---------- */
+        var toastEl = $('toast'), toastTimer;
+        function toast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 4800);
+        }
+
+        /* ---------- Zendesk chat ---------- */
+        function openChat() {
+            if (typeof window.zE === 'function') {
+                try { window.zE('messenger', 'open'); return; } catch (e) {}
+                try { window.zE('webWidget', 'open'); return; } catch (e2) {}
+            }
+            toast('The chat is still loading. Please try again in a moment.');
+        }
+        document.querySelectorAll('[data-open-chat]').forEach(function (el) {
+            el.addEventListener('click', function (e) { e.preventDefault(); closeMenu(); openChat(); });
+        });
+
+        /* ---------- Header, menu, back to top ---------- */
+        var header = $('siteHeader'), toTop = $('toTop'), menuToggle = $('menuToggle');
+        function onScroll() {
+            var y = window.scrollY;
+            header.classList.toggle('scrolled', y > 10);
+            toTop.classList.toggle('show', y > 700);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+        function closeMenu() {
+            document.body.classList.remove('menu-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }
+        menuToggle.addEventListener('click', function () {
+            var open = document.body.classList.toggle('menu-open');
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.querySelectorAll('.main-nav a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+
+        var navLinks = document.querySelectorAll('.main-nav a');
+        if ('IntersectionObserver' in window) {
+            var navObs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) {
+                        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            ['about', 'destinations', 'how', 'agent', 'features'].forEach(function (id) { navObs.observe($(id)); });
+        }
+
+        /* ---------- Hero carousel ---------- */
+        var heroEl = $('hero'), slidesEl = $('heroSlides'), heroWord = $('heroWord'), heroCap = $('heroCaption'),
+            heroCount = $('heroCount'), heroBar = $('heroProgress');
+        var HERO_DELAY = 6000, hIdx = 0, hTimer = null, slides = [];
+
+        cities.forEach(function (c) {
+            var s = document.createElement('div');
+            s.className = 'hero-slide';
+            s.style.backgroundImage = bgFor(c, 1600);
+            slidesEl.appendChild(s);
+            slides.push(s);
+        });
+
+        function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+        function runBar() {
+            heroBar.style.transition = 'none';
+            heroBar.style.width = '0';
+            void heroBar.offsetWidth;
+            if (hTimer) {
+                heroBar.style.transition = 'width ' + HERO_DELAY + 'ms linear';
+                heroBar.style.width = '100%';
+            }
+        }
+        function heroGo(i) {
+            hIdx = (i + slides.length) % slides.length;
+            var c = cities[hIdx];
+            slides.forEach(function (s, k) { s.classList.toggle('is-active', k === hIdx); });
+            heroWord.textContent = c.city;
+            restart(heroWord, 'swap');
+            heroCap.innerHTML = '<div class="cap-hotel"></div><div class="cap-meta"></div>';
+            heroCap.querySelector('.cap-hotel').textContent = c.hotel + ', ' + c.city;
+            heroCap.querySelector('.cap-meta').innerHTML = '';
+            var meta = heroCap.querySelector('.cap-meta');
+            meta.appendChild(document.createTextNode(c.area + ', up to ' + c.guests + ' guests, from '));
+            var p = document.createElement('span');
+            p.className = 'cap-price';
+            p.textContent = inr(c.price) + ' a night';
+            meta.appendChild(p);
+            restart(heroCap, 'swap');
+            heroCount.textContent = pad(hIdx + 1) + ' / ' + pad(slides.length);
+            runBar();
+        }
+        function heroPlay() {
+            if (reduceMotion) return;
+            clearInterval(hTimer);
+            hTimer = setInterval(function () { heroGo(hIdx + 1); }, HERO_DELAY);
+            runBar();
+        }
+        function heroPause() { clearInterval(hTimer); hTimer = null; runBar(); }
+
+        $('heroPrev').addEventListener('click', function () { heroGo(hIdx - 1); if (hTimer) heroPlay(); });
+        $('heroNext').addEventListener('click', function () { heroGo(hIdx + 1); if (hTimer) heroPlay(); });
+        heroEl.addEventListener('mouseenter', heroPause);
+        heroEl.addEventListener('mouseleave', heroPlay);
+        heroEl.addEventListener('focusin', heroPause);
+        heroEl.addEventListener('focusout', function (e) { if (!heroEl.contains(e.relatedTarget)) heroPlay(); });
+
+        var startX = null;
+        heroEl.addEventListener('pointerdown', function (e) { if (!e.target.closest('form, button, a')) startX = e.clientX; });
+        heroEl.addEventListener('pointerup', function (e) {
+            if (startX === null) return;
+            var dx = e.clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 50) { heroGo(hIdx + (dx < 0 ? 1 : -1)); heroPlay(); }
+        });
+
+        heroGo(0);
+        heroPlay();
+
+        /* ---------- Destinations carousel ---------- */
+        var track = $('destTrack'), dotsEl = $('destDots'), cards = [];
+        cities.forEach(function (c) {
+            var card = document.createElement('article');
+            card.className = 'dest-card';
+            card.dataset.id = c.id;
+            card.dataset.tags = c.tags.join(' ');
+            card.innerHTML =
+                '<div class="dest-media" style="background-image:' + bgFor(c, 700) + '">' +
+                    '<div class="dest-tags">' + c.tags.map(function (t) { return '<span>' + tagNames[t] + '</span>'; }).join('') + '</div>' +
+                    '<div><h3>' + c.city + '</h3><div class="state">' + c.state + '</div></div>' +
+                '</div>' +
+                '<div class="dest-body">' +
+                    '<p class="dest-blurb">' + c.blurb + '</p>' +
+                    '<div class="hotel-name">' + c.hotel + '</div>' +
+                    '<div class="hotel-loc">' + ICON_PIN + c.area + '</div>' +
+                    '<span class="avail">Available 22\u201329 Dec</span>' +
+                    '<div class="hotel-meta">' +
+                        '<span class="rooms">' + c.rooms + (c.rooms > 1 ? ' rooms' : ' room') + '<br>Up to ' + c.guests + ' guests</span>' +
+                        '<span class="price">' + inr(c.price) + '<small>per night</small></span>' +
+                    '</div>' +
+                    '<button class="btn btn-indigo btn-sm" type="button">Book with the AI agent</button>' +
+                '</div>';
+            card.querySelector('button').addEventListener('click', openChat);
+            track.appendChild(card);
+            cards.push(card);
+        });
+
+        function visibleCards() { return cards.filter(function (c) { return !c.hidden; }); }
+        function step() {
+            var v = visibleCards();
+            if (v.length < 2) return v.length ? v[0].offsetWidth : 300;
+            return v[1].offsetLeft - v[0].offsetLeft;
+        }
+        function buildDots() {
+            dotsEl.innerHTML = '';
+            visibleCards().forEach(function (card, i) {
+                var d = document.createElement('button');
+                d.className = 'dot';
+                d.type = 'button';
+                d.setAttribute('aria-label', 'Show ' + card.querySelector('h3').textContent);
+                d.addEventListener('click', function () { scrollToCard(card); pauseDest(); });
+                dotsEl.appendChild(d);
+            });
+            syncDots();
+        }
+        function scrollToCard(card) { track.scrollTo({ left: card.offsetLeft - visibleCards()[0].offsetLeft }); }
+        function syncDots() {
+            var v = visibleCards(), base = v.length ? v[0].offsetLeft : 0, best = 0, bestDist = Infinity;
+            var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+            v.forEach(function (card, i) {
+                var dist = Math.abs(card.offsetLeft - base - track.scrollLeft);
+                if (dist < bestDist) { bestDist = dist; best = i; }
+            });
+            if (atEnd && v.length) best = v.length - 1;
+            Array.prototype.forEach.call(dotsEl.children, function (d, i) { d.classList.toggle('is-active', i === best); });
+        }
+        var syncRaf;
+        track.addEventListener('scroll', function () { cancelAnimationFrame(syncRaf); syncRaf = requestAnimationFrame(syncDots); }, { passive: true });
+
+        function destNext() {
+            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) track.scrollTo({ left: 0 });
+            else track.scrollBy({ left: step() });
+        }
+        function destPrev() {
+            if (track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth });
+            else track.scrollBy({ left: -step() });
+        }
+        $('destNext').addEventListener('click', function () { destNext(); pauseDest(); });
+        $('destPrev').addEventListener('click', function () { destPrev(); pauseDest(); });
+
+        document.querySelectorAll('.chip').forEach(function (chip) {
+            chip.addEventListener('click', function () { applyFilter(chip.dataset.filter); });
+        });
+        function applyFilter(f) {
+            document.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('is-active', c.dataset.filter === f); });
+            cards.forEach(function (card) { card.hidden = !(f === 'all' || card.dataset.tags.indexOf(f) > -1); });
+            track.scrollTo({ left: 0, behavior: 'auto' });
+            buildDots();
+        }
+
+        var destTimer = null, destInView = false, destHover = false, destResume;
+        function destTick() { if (destInView && !destHover) destNext(); }
+        function playDest() { if (reduceMotion) return; clearInterval(destTimer); destTimer = setInterval(destTick, 4500); }
+        function pauseDest() { clearInterval(destTimer); clearTimeout(destResume); destResume = setTimeout(playDest, 9000); }
+        track.addEventListener('mouseenter', function () { destHover = true; });
+        track.addEventListener('mouseleave', function () { destHover = false; });
+        track.addEventListener('focusin', function () { destHover = true; });
+        track.addEventListener('focusout', function () { destHover = false; });
+        track.addEventListener('pointerdown', pauseDest);
+        track.addEventListener('touchstart', pauseDest, { passive: true });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) { destInView = en[0].isIntersecting; }, { threshold: .35 }).observe(track);
+        }
+        window.addEventListener('resize', syncDots);
+        buildDots();
+        playDest();
+
+        /* ---------- Search ---------- */
+        var sCity = $('sCity'), sIn = $('sIn'), sOut = $('sOut'), sGuests = $('sGuests');
+        cities.forEach(function (c) {
+            var o = document.createElement('option');
+            o.value = c.id;
+            o.textContent = c.city + ', ' + c.state;
+            sCity.appendChild(o);
+        });
+        var today = new Date();
+        var todayStr = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+        sIn.min = todayStr; sOut.min = todayStr;
+        sCity.addEventListener('change', function () {
+            var i = cities.findIndex(function (c) { return c.id === sCity.value; });
+            if (i > -1) heroGo(i);
+        });
+
+        $('searchForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var c = cities.filter(function (x) { return x.id === sCity.value; })[0];
+            var din = new Date(sIn.value + 'T00:00:00'), dout = new Date(sOut.value + 'T00:00:00');
+            if (!sIn.value || !sOut.value || isNaN(din) || isNaN(dout)) { toast('Choose both a check-in and a check-out date.'); return; }
+            var nights = Math.round((dout - din) / 86400000);
+            if (nights < 1) { toast('Check-out must be at least one day after check-in.'); return; }
+
+            applyFilter('all');
+            var card = cards.filter(function (k) { return k.dataset.id === c.id; })[0];
+            document.getElementById('destinations').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+            setTimeout(function () { scrollToCard(card); restart(card, 'flash'); }, reduceMotion ? 0 : 500);
+            pauseDest();
+
+            var guests = parseInt(sGuests.value, 10);
+            var msg;
+            if (sIn.value < AVAIL_FROM || sOut.value > AVAIL_TO) {
+                msg = c.hotel + ' is listed for 22\u201329 Dec. Ask the AI agent about other dates.';
+            } else if (guests > c.guests) {
+                msg = c.hotel + ' holds up to ' + c.guests + ' guests. Ask the AI agent about extra rooms.';
+            } else {
+                msg = c.hotel + ', ' + c.city + ': ' + nights + (nights > 1 ? ' nights' : ' night') + ' for ' + inr(c.price * nights) + ', all inclusive.';
+            }
+            toast(msg);
+        });
+
+        /* ---------- Counters ---------- */
+        var counters = document.querySelectorAll('[data-count]');
+        function runCounter(el) {
+            var target = parseInt(el.dataset.count, 10), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+            if (reduceMotion || target === 0) { el.textContent = pre + target + suf; return; }
+            var start = null, dur = 1400;
+            function frame(t) {
+                if (!start) start = t;
+                var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = pre + Math.round(target * eased) + suf;
+                if (p < 1) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }
+        if ('IntersectionObserver' in window) {
+            var cObs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) { if (en.isIntersecting) { runCounter(en.target); cObs.unobserve(en.target); } });
+            }, { threshold: .6 });
+            counters.forEach(function (el) { cObs.observe(el); });
+        } else { counters.forEach(runCounter); }
+
+        /* ---------- How it works ---------- */
+        var stepEls = document.querySelectorAll('.step'), stepFill = $('stepsFill'), sIdx = 0, stepTimer = null;
+        function setStep(i) {
+            sIdx = i;
+            stepEls.forEach(function (s, k) {
+                s.classList.toggle('is-active', k === i);
+                s.classList.toggle('is-done', k < i);
+            });
+            stepFill.style.width = (i / (stepEls.length - 1) * 100) + '%';
+        }
+        stepEls.forEach(function (s, k) {
+            s.addEventListener('click', function () { setStep(k); clearInterval(stepTimer); stepTimer = null; });
+        });
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) {
+                if (en[0].isIntersecting && !stepTimer) {
+                    stepTimer = setInterval(function () { setStep((sIdx + 1) % stepEls.length); }, 2600);
+                } else if (!en[0].isIntersecting && stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+            }, { threshold: .4 }).observe($('steps'));
+        }
+        setStep(0);
+
+        /* ---------- AI agent chat demo ---------- */
+        var chatBody = $('chatBody');
+        var script = [
+            { who: 'user', text: 'Hi! I need a stay in Goa from 24 to 27 Dec for 5 people.' },
+            { who: 'bot', text: 'Lovely choice. Beach Paradise Villa at Baga Beach has 3 rooms for up to 6 guests at ' + inr(8800) + ' a night.' },
+            { who: 'user', text: 'Any hidden charges?' },
+            { who: 'bot', text: 'None at all. 3 nights comes to ' + inr(26400) + ', all inclusive.' },
+            { who: 'user', text: 'Perfect, please book it.' },
+            { who: 'bot', confirm: true, lines: ['Booking confirmed', 'Beach Paradise Villa, Baga Beach', '24\u201327 Dec, 5 guests', 'Booking ID SN-GOA-2412'] }
+        ];
+        function addMsg(m) {
+            var el = document.createElement('div');
+            el.className = 'msg ' + m.who + (m.confirm ? ' confirm' : '');
+            if (m.confirm) {
+                var b = document.createElement('b'); b.textContent = m.lines[0]; el.appendChild(b);
+                m.lines.slice(1).forEach(function (l) { var d = document.createElement('div'); d.textContent = l; el.appendChild(d); });
+            } else { el.textContent = m.text; }
+            chatBody.appendChild(el);
+            while (chatBody.scrollHeight > chatBody.clientHeight + 2 && chatBody.children.length > 1) chatBody.removeChild(chatBody.firstChild);
+        }
+        var chatRunning = false, chatVisible = false, chatTimeouts = [];
+        function later(fn, ms) { chatTimeouts.push(setTimeout(fn, ms)); }
+        function playChat() {
+            if (chatRunning) return;
+            chatRunning = true;
+            chatBody.innerHTML = '';
+            var t = 600;
+            script.forEach(function (m) {
+                if (m.who === 'bot') {
+                    later(function () {
+                        var ty = document.createElement('div');
+                        ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>';
+                        chatBody.appendChild(ty);
+                    }, t);
+                    t += 1400;
+                    later(function () { var ty = chatBody.querySelector('.typing'); if (ty) ty.remove(); addMsg(m); }, t);
+                    t += 1200;
+                } else {
+                    later(function () { addMsg(m); }, t);
+                    t += 1300;
+                }
+            });
+            later(function () { chatRunning = false; if (chatVisible) playChat(); }, t + 4500);
+        }
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+            script.forEach(addMsg);
+        } else {
+            new IntersectionObserver(function (en) {
+                chatVisible = en[0].isIntersecting;
+                if (chatVisible) playChat();
+            }, { threshold: .4 }).observe(chatBody);
+        }
+
+        /* ---------- Testimonials ---------- */
+        var quotes = document.querySelectorAll('.quote'), qDots = $('quoteDots'), qIdx = 0, qTimer = null;
+        quotes.forEach(function (q, i) {
+            var d = document.createElement('button');
+            d.className = 'dot'; d.type = 'button';
+            d.setAttribute('aria-label', 'Show review ' + (i + 1));
+            d.addEventListener('click', function () { quoteGo(i); quotePlay(); });
+            qDots.appendChild(d);
+        });
+        function quoteGo(i) {
+            qIdx = (i + quotes.length) % quotes.length;
+            quotes.forEach(function (q, k) { q.classList.toggle('is-active', k === qIdx); });
+            Array.prototype.forEach.call(qDots.children, function (d, k) { d.classList.toggle('is-active', k === qIdx); });
+        }
+        function quotePlay() {
+            if (reduceMotion) return;
+            clearInterval(qTimer);
+            qTimer = setInterval(function () { quoteGo(qIdx + 1); }, 7000);
+        }
+        $('quotePrev').addEventListener('click', function () { quoteGo(qIdx - 1); quotePlay(); });
+        $('quoteNext').addEventListener('click', function () { quoteGo(qIdx + 1); quotePlay(); });
+        quoteGo(0);
+        quotePlay();
+    })();
+    </script>
+
+    <!-- ZENDESK WIDGET -->
+    <!-- Start of firstsource-88640 Zendesk Widget script -->
+    <script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=7919f2cb-7c74-4a31-ac0e-57da4948763e"> </script>
+    <!-- End of firstsource-88640 Zendesk Widget script -->
+</body>
+</html>

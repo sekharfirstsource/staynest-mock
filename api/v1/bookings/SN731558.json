@@ -1,0 +1,12 @@
+{
+  "booking_id": "SN731558",
+  "status": "Host should accept",
+  "status_message": "Your booking request is waiting for the host to accept it.",
+  "property_name": "City Loft Central",
+  "check_in": "2027-01-20",
+  "check_out": "2027-01-21",
+  "guests": 2,
+  "total": 115.00,
+  "currency": "GBP",
+  "updated_at": "2026-12-15T08:20:00Z"
+}

@@ -1,0 +1,34 @@
+{
+    "property_id":  "PR-5002",
+    "property_name":  "Marina Bay Suites",
+    "host_id":  "HST-5002",
+    "booking_count":  2,
+    "bookings_summary":  "SN740201 - Ananya Iyer, Dec 22 - Dec 26, 2026 (Confirmed); SN740202 - Tom Wilson, Dec 27 - Dec 29, 2026 (Pending host acceptance)",
+    "bookings":  [
+                     {
+                         "booking_id":  "SN740201",
+                         "guest_name":  "Ananya Iyer",
+                         "check_in":  "2026-12-22",
+                         "check_out":  "2026-12-26",
+                         "dates_display":  "Dec 22 - Dec 26, 2026",
+                         "guests":  3,
+                         "rooms":  1,
+                         "status":  "Confirmed",
+                         "total":  265,
+                         "currency":  "GBP"
+                     },
+                     {
+                         "booking_id":  "SN740202",
+                         "guest_name":  "Tom Wilson",
+                         "check_in":  "2026-12-27",
+                         "check_out":  "2026-12-29",
+                         "dates_display":  "Dec 27 - Dec 29, 2026",
+                         "guests":  2,
+                         "rooms":  1,
+                         "status":  "Pending host acceptance",
+                         "total":  145,
+                         "currency":  "GBP"
+                     }
+                 ],
+    "retrieved_at":  "2026-12-19T10:00:00Z"
+}

@@ -1,0 +1,28 @@
+{
+    "host_id":  "HST-5003",
+    "host_name":  "Carla Puig",
+    "email":  "carla.host@example.com",
+    "city":  "Barcelona",
+    "country":  "Spain",
+    "property_count":  2,
+    "properties_summary":  "PR-5003 - Gothic Quarter Apartment (2 active bookings); PR-5012 - Eixample Terrace Suite (1 active bookings)",
+    "properties":  [
+                       {
+                           "property_id":  "PR-5003",
+                           "name":  "Gothic Quarter Apartment",
+                           "location":  "Gothic Quarter, Barcelona",
+                           "nightly_rate":  75,
+                           "currency":  "GBP",
+                           "active_bookings":  2
+                       },
+                       {
+                           "property_id":  "PR-5012",
+                           "name":  "Eixample Terrace Suite",
+                           "location":  "Eixample, Barcelona",
+                           "nightly_rate":  70,
+                           "currency":  "GBP",
+                           "active_bookings":  1
+                       }
+                   ],
+    "retrieved_at":  "2026-12-19T10:00:00Z"
+}

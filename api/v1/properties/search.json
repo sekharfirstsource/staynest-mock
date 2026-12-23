@@ -1,0 +1,80 @@
+{
+  "service": "StayNest Property Search",
+  "description": "Search for properties by city. Use the city name in the URL.",
+  "supported_cities": [
+    {
+      "city": "Hyderabad",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Hyderabad.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Mumbai",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Mumbai.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Delhi",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Delhi.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Bangalore",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Bangalore.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Goa",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Goa.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Jaipur",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Jaipur.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Kolkata",
+      "country": "India",
+      "endpoint": "/api/v1/properties/search/Kolkata.json",
+      "properties_count": 1
+    },
+    {
+      "city": "Barcelona",
+      "country": "Spain",
+      "endpoint": "/api/v1/properties/search/Barcelona.json",
+      "properties_count": 1
+    }
+  ],
+  "usage": {
+    "method": "GET",
+    "example_url": "/api/v1/properties/search/Hyderabad.json",
+    "response_format": {
+      "city": "City name",
+      "country": "Country name",
+      "count": "Number of properties found",
+      "properties": [
+        {
+          "property_id": "Unique property ID",
+          "name": "Property name",
+          "location": "Full address",
+          "nightly_rate": "Price per night in GBP",
+          "cleaning_fee": "One-time cleaning fee in GBP",
+          "max_guests": "Maximum guests allowed",
+          "number_of_rooms": "Number of rooms available",
+          "available_dates": "Array of available dates (YYYY-MM-DD)",
+          "available_dates_display": "Human-readable date range",
+          "host_id": "Host identifier",
+          "rating": "Host rating out of 5",
+          "reviews": "Number of reviews"
+        }
+      ]
+    }
+  },
+  "note": "Each city endpoint returns all properties available in that location for the next 7 days with detailed information needed for the booking workflow."
+}

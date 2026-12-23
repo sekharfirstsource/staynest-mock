@@ -1,0 +1,12 @@
+{
+  "booking_id": "SN915406",
+  "status": "Declined",
+  "status_message": "The host was unable to accept this booking. No payment has been taken.",
+  "property_name": "Lakeview Cottage",
+  "check_in": "2027-01-16",
+  "check_out": "2027-01-18",
+  "guests": 4,
+  "total": 0.00,
+  "currency": "GBP",
+  "updated_at": "2026-12-13T12:30:00Z"
+}

@@ -1,0 +1,12 @@
+{
+  "quote_id": "Q-AB12CD",
+  "property_id": "PR-1001",
+  "nights": 3,
+  "nightly_rate": 120.00,
+  "subtotal": 360.00,
+  "cleaning_fee": 40.00,
+  "tax": 40.00,
+  "total": 440.00,
+  "currency": "GBP",
+  "expires_at": "2026-12-15T18:00:00Z"
+}

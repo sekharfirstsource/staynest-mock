@@ -1,0 +1,9 @@
+{
+  "host_id": "HST-2001",
+  "name": "Test Host Anna",
+  "email": "test.host1@example.com",
+  "application_status": "Approved",
+  "missing_documents": [],
+  "properties": ["PR-1001"],
+  "updated_at": "2026-12-15T09:30:00Z"
+}
