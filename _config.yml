@@ -1,0 +1,24 @@
+# Jekyll Configuration for GitHub Pages
+include: [".htaccess", "api"]
+exclude: [".git", "node_modules", ".gitignore"]
+
+# Markdown processor
+markdown: kramdown
+
+# Permalink style
+permalink: /:categories/:year/:month/:day/:title/
+
+# Collections
+collections_dir: api
+
+# MIME types for JSON
+mime_types:
+  json: "application/json"
+
+# Headers for static files
+headers:
+  api:
+    - key: "Content-Type"
+      value: "application/json; charset=utf-8"
+    - key: "Access-Control-Allow-Origin"
+      value: "*"
